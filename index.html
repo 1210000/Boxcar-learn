@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="棚车少年闯关">
+<title>棚车少年第一季 - 词汇句型闯关</title>
+<style>
+/* ========== CSS 变量 / 主题色 ========== */
+:root {
+  --color-primary: #FF8C42;
+  --color-primary-light: #FFA752;
+  --color-secondary: #4A90E2;
+  --color-secondary-light: #6BA8F0;
+  --color-bg: #FFF8F0;
+  --color-card: #FFFFFF;
+  --color-text: #333333;
+  --color-text-light: #888888;
+  --color-highlight: #FFD700;
+  --color-success: #52C41B;
+  --color-danger: #FF4D4F;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ========== 全局重置 ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; min-height: 100vh;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 15px; color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body { max-width: 480px; margin: 0 auto; position: relative; }
+button { font-family: inherit; border: none; outline: none; cursor: pointer; }
+
+/* ========== 页面容器 ========== */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px 16px;
+  padding-bottom: calc(80px + var(--safe-bottom));
+  animation: fadeIn 0.3s ease;
+}
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 通用按钮 ========== */
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 50px;
+  font-size: 17px; font-weight: 600; color: #fff;
+  border-radius: var(--radius-lg);
+  transition: transform 0.12s ease, opacity 0.12s;
+  -webkit-user-select: none; user-select: none;
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); box-shadow: 0 4px 14px rgba(255,140,66,0.35); }
+.btn-secondary { background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light)); box-shadow: 0 4px 14px rgba(74,144,226,0.35); }
+.btn-outline { background: #fff; color: var(--color-primary); border: 2px solid var(--color-primary); }
+
+/* ========== 通用卡片 ========== */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  margin-bottom: 14px;
+}
+.section-title { font-size: 15px; font-weight: 700; color: var(--color-text); margin-bottom: 12px; display: block; }
+
+/* ========== 高亮关键词 ========== */
+.hl { color: var(--color-primary); font-weight: bold; background: rgba(255,215,0,0.25); padding: 1px 5px; border-radius: 4px; }
+
+/* ========== 底部固定 Tab 栏 ========== */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  display: flex; background: #fff;
+  padding: 8px 0; padding-bottom: var(--safe-bottom);
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+  z-index: 100;
+}
+.tabbar-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; color: var(--color-text-light); padding: 6px 0;
+  transition: color 0.2s;
+}
+.tabbar-item.active { color: var(--color-primary); }
+.tabbar-icon { font-size: 22px; }
+
+/* ========== 顶部导航栏 ========== */
+.navbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0 16px;
+}
+.navbar-back {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+}
+.navbar-title { font-size: 18px; font-weight: 700; color: var(--color-text); }
+
+/* ========== 动画 ========== */
+@keyframes checkPop { 0%{transform:scale(0) rotate(-30deg);opacity:0} 60%{transform:scale(1.3) rotate(5deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 50%{transform:translateX(8px)} 75%{transform:translateX(-6px)} }
+@keyframes popIn { 0%{transform:scale(0.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.check-anim { animation: checkPop 0.4s ease forwards; }
+.shake-anim { animation: shake 0.4s ease; }
+
+/* ========== Toast / 模态框 ========== */
+.toast {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8); color: #fff;
+  padding: 12px 24px; border-radius: var(--radius-md);
+  font-size: 14px; z-index: 1000; pointer-events: none;
+  animation: popIn 0.2s ease;
+  max-width: 80%; text-align: center;
+}
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal-box {
+  background: #fff; border-radius: var(--radius-lg);
+  padding: 28px 24px; width: 100%; max-width: 360px;
+  display: flex; flex-direction: column; align-items: center;
+  animation: popIn 0.3s ease;
+}
+
+/* ============ 首页 ============ */
+.home-header { display: flex; flex-direction: column; align-items: center; padding: 24px 0 20px; }
+.logo-circle {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; box-shadow: 0 6px 20px rgba(255,140,66,0.3);
+  margin-bottom: 12px;
+}
+.app-title { font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
+.app-subtitle { font-size: 13px; color: var(--color-text-light); }
+.today-card-label { font-size: 13px; color: var(--color-secondary); font-weight: 600; display: block; margin-bottom: 8px; }
+.today-vocab-word { font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+.today-vocab-phonetic { font-size: 13px; color: var(--color-text-light); text-align: center; margin-bottom: 6px; }
+.today-vocab-trans { font-size: 16px; color: var(--color-primary); text-align: center; font-weight: 500; }
+.today-divider { height: 1px; background: #eee; margin: 16px 0; }
+.today-pattern-en { font-size: 17px; font-weight: 600; text-align: center; line-height: 1.5; margin-bottom: 8px; }
+.today-pattern-cn { font-size: 14px; color: var(--color-text-light); text-align: center; }
+.btn-group { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+
+/* ============ 学习页 ============ */
+.tabs-bar { display: flex; background: #fff; border-radius: var(--radius-md); padding: 4px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.tab-item { flex: 1; text-align: center; padding: 10px 0; font-size: 15px; font-weight: 600; color: var(--color-text-light); border-radius: 12px; transition: all 0.2s; }
+.tab-item.active { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); color: #fff; }
+.vocab-card-learn { display: flex; align-items: center; justify-content: space-between; }
+.vocab-info { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.vocab-info .vw { font-size: 19px; font-weight: 700; }
+.vocab-info .vp { font-size: 12px; color: var(--color-text-light); }
+.vocab-info .vt { font-size: 14px; color: var(--color-primary); }
+.fav-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #ccc; flex-shrink: 0; }
+.fav-btn:active { transform: scale(1.3); }
+.fav-active { color: var(--color-highlight); }
+.pattern-card-learn { display: flex; flex-direction: column; gap: 6px; }
+.pattern-card-learn .pe { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.pattern-card-learn .pc { font-size: 13px; color: var(--color-text-light); }
+.pattern-tag { font-size: 11px; color: var(--color-secondary); background: rgba(74,144,226,0.1); padding: 3px 10px; border-radius: 8px; align-self: flex-start; }
+
+/* ============ 选择页 ============ */
+.select-title { font-size: 20px; font-weight: 700; display: block; margin-bottom: 4px; }
+.select-desc { font-size: 13px; color: var(--color-text-light); display: block; margin-bottom: 16px; }
+.chapter-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.chapter-card {
+  width: calc(50% - 6px); background: #fff; border-radius: var(--radius-lg);
+  padding: 22px 16px; display: flex; flex-direction: column; align-items: center;
+  position: relative; border: 3px solid transparent; transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.chapter-card.selected { border-color: var(--color-primary); background: linear-gradient(135deg, #FFF8F0, #FFE8D5); }
+.chapter-card:active { transform: scale(0.97); }
+.chapter-check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border: 2px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.chapter-card.selected .chapter-check { background: var(--color-primary); border-color: var(--color-primary); }
+.chapter-check-icon { color: #fff; font-size: 12px; font-weight: 700; }
+.chapter-emoji { font-size: 30px; margin-bottom: 8px; }
+.chapter-card-title { font-size: 14px; font-weight: 600; text-align: center; }
+.select-stats { display: flex; justify-content: center; gap: 8px; margin: 20px 0; padding: 14px; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.select-stat-text { font-size: 14px; color: var(--color-secondary); font-weight: 600; }
+.bottom-fixed {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; padding: 14px 16px; padding-bottom: calc(14px + var(--safe-bottom));
+  background: #fff; box-shadow: 0 -2px 12px rgba(0,0,0,0.08); z-index: 200;
+}
+
+/* ============ 游戏大厅 ============ */
+.hall-status { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light)); padding: 12px 18px; border-radius: var(--radius-lg); margin-bottom: 16px; }
+.hall-status-label { font-size: 14px; color: #fff; }
+.hall-status-chip { font-size: 14px; font-weight: 700; color: #fff; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 16px; }
+.hall-title { font-size: 15px; color: var(--color-text-light); text-align: center; margin-bottom: 16px; }
+.game-grid { display: flex; flex-direction: column; gap: 14px; }
+.game-card { display: flex; flex-direction: column; align-items: center; background: #fff; border-radius: var(--radius-lg); padding: 28px 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); transition: transform 0.12s; }
+.game-card:active { transform: scale(0.97); }
+.game-emoji { font-size: 52px; margin-bottom: 10px; }
+.game-name { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+.game-desc { font-size: 13px; color: var(--color-text-light); }
+
+/* ============ 羊了个羊 ============ */
+.game-status-bar { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: var(--radius-lg); padding: 12px 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.game-status-bar .score { font-size: 17px; font-weight: 700; color: var(--color-primary); }
+.game-status-bar .progress { font-size: 14px; color: var(--color-secondary); font-weight: 600; }
+.match-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 0 20px; }
+.match-card {
+  width: calc(33.333% - 6px); min-height: 80px;
+  border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: #fff; text-align: center; padding: 6px;
+  transition: all 0.2s; line-height: 1.3;
+}
+.match-card.en { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); box-shadow: 0 3px 10px rgba(255,140,66,0.25); }
+.match-card.cn { background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light)); box-shadow: 0 3px 10px rgba(74,144,226,0.25); }
+.match-card.selected { transform: scale(1.08); box-shadow: 0 6px 18px rgba(255,140,66,0.4); border: 3px solid var(--color-highlight); }
+.match-card.matched { background: #E8F5E9; box-shadow: none; opacity: 0.4; }
+.match-card.matched .match-text { display: none; }
+.match-check { font-size: 28px; color: var(--color-success); }
+
+/* ============ 抓大鹅 ============ */
+.goose-row { display: flex; align-items: center; gap: 6px; }
+.goose-emoji { font-size: 24px; }
+.fill-question-card { display: flex; flex-direction: column; align-items: center; padding: 24px 18px; margin-bottom: 20px; }
+.fill-q-label { font-size: 14px; color: var(--color-text-light); margin-bottom: 14px; }
+.fill-blank-sentence { font-size: 18px; font-weight: 700; text-align: center; line-height: 1.6; margin-bottom: 12px; }
+.fill-pattern-cn { font-size: 14px; color: var(--color-secondary); text-align: center; }
+.fill-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.fill-option {
+  width: calc(50% - 6px); background: #fff; border-radius: var(--radius-lg);
+  padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06); transition: all 0.2s;
+}
+.fill-option:active { transform: scale(0.96); }
+.fill-option.correct { background: linear-gradient(135deg, var(--color-success), #73D13D); }
+.fill-option.wrong { background: linear-gradient(135deg, var(--color-danger), #FF6B6B); }
+.fill-option .opt-word { font-size: 16px; font-weight: 700; }
+.fill-option .opt-trans { font-size: 12px; color: var(--color-text-light); }
+.fill-option.correct .opt-word, .fill-option.wrong .opt-word { color: #fff; }
+.fill-option.correct .opt-trans, .fill-option.wrong .opt-trans { color: rgba(255,255,255,0.9); }
+
+/* ============ 五子棋 ============ */
+.goban-status-row { display: flex; gap: 12px; }
+.goban-turn-badge { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 16px; }
+.goban-turn-badge.black-turn { background: rgba(51,51,51,0.08); color: #333; }
+.goban-turn-badge.white-turn { background: rgba(74,144,226,0.1); color: var(--color-secondary); }
+.turn-stone { width: 14px; height: 14px; border-radius: 50%; }
+.turn-stone.black { background: #222; }
+.turn-stone.white { background: #fff; border: 1px solid #ccc; }
+.goban-score { display: flex; gap: 12px; font-size: 14px; font-weight: 600; color: var(--color-text-light); }
+.board-wrap { display: flex; justify-content: center; margin: 16px 0; overflow: auto; }
+.board {
+  position: relative;
+  background: #DEB887; border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  background-image: linear-gradient(to right, #8B7355 1px, transparent 1px), linear-gradient(to bottom, #8B7355 1px, transparent 1px);
+}
+.cell { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; }
+.stone { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.stone.black { background: radial-gradient(circle at 30% 30%, #555, #111); }
+.stone.white { background: radial-gradient(circle at 30% 30%, #fff, #ddd); border: 1px solid #bbb; }
+.goban-hint { font-size: 13px; color: var(--color-text-light); text-align: center; margin: 8px 0 16px; }
+
+/* ============ 答题弹窗 ============ */
+.quiz-title { font-size: 14px; color: var(--color-text-light); margin-bottom: 10px; }
+.quiz-question { font-size: 17px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 20px; line-height: 1.5; }
+.quiz-options { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.quiz-option { background: #FFF8F0; border: 2px solid #eee; border-radius: var(--radius-sm); padding: 14px 12px; font-size: 14px; text-align: center; transition: all 0.2s; }
+.quiz-option:active { transform: scale(0.97); }
+.quiz-option.correct { background: linear-gradient(135deg, var(--color-success), #73D13D); color: #fff; border-color: var(--color-success); }
+.quiz-option.wrong { background: linear-gradient(135deg, var(--color-danger), #FF6B6B); color: #fff; border-color: var(--color-danger); }
+
+/* ============ 个人页 ============ */
+.profile-header { display: flex; flex-direction: column; align-items: center; padding: 16px 0 24px; }
+.profile-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); display: flex; align-items: center; justify-content: center; font-size: 38px; margin-bottom: 10px; box-shadow: 0 6px 20px rgba(255,140,66,0.3); }
+.profile-name { font-size: 18px; font-weight: 700; color: var(--color-primary); }
+.profile-stats { display: flex; gap: 12px; margin-bottom: 14px; }
+.profile-stat-card { flex: 1; background: #fff; border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.profile-stat-num { font-size: 30px; font-weight: 700; color: var(--color-primary); }
+.profile-stat-label { font-size: 13px; color: var(--color-text-light); margin-top: 4px; }
+.score-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.score-row:last-child { border-bottom: none; }
+.score-row .sg { font-size: 14px; }
+.score-row .sv { font-size: 17px; font-weight: 700; color: var(--color-secondary); }
+.fav-item { display: flex; align-items: center; justify-content: space-between; background: #FFF8F0; border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; }
+.fav-item-info { display: flex; flex-direction: column; gap: 3px; }
+.fav-item-word { font-size: 16px; font-weight: 700; }
+.fav-item-trans { font-size: 13px; color: var(--color-primary); }
+.fav-item-star { font-size: 18px; color: var(--color-highlight); }
+.empty-text { font-size: 14px; color: var(--color-text-light); text-align: center; padding: 20px 0; }
+
+/* ============ 通用弹窗结果 ============ */
+.result-emoji { font-size: 56px; margin-bottom: 8px; }
+.result-title { font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px; }
+.result-score { font-size: 16px; color: var(--color-text); margin-bottom: 20px; }
+.modal-box .btn { margin-bottom: 10px; }
+
+/* ============ 句型反馈弹窗(配对游戏) ============ */
+.toast-pattern-card {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+  background: #fff; border-radius: var(--radius-lg); padding: 18px 24px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15); z-index: 800; max-width: 90%;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  animation: slideUp 0.3s ease;
+}
+.toast-pattern-icon { font-size: 32px; }
+.toast-pattern-title { font-size: 15px; font-weight: 700; color: var(--color-primary); }
+.toast-pattern-text { font-size: 13px; color: var(--color-text); text-align: center; line-height: 1.4; }
+
+/* ============ 阅读工作台 ============ */
+.reading-header { display: flex; flex-direction: column; align-items: center; padding: 12px 0 16px; }
+.reading-title { font-size: 20px; font-weight: 700; color: var(--color-primary); }
+.reading-subtitle { font-size: 13px; color: var(--color-text-light); margin-top: 4px; }
+.reading-entry-btn { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light)); color: #fff; padding: 12px 18px; border-radius: var(--radius-lg); margin: 12px 0; font-weight: 600; font-size: 15px; }
+.reading-entry-btn:active { transform: scale(0.96); }
+.chapter-read-card { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: var(--radius-lg); padding: 18px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); transition: transform 0.12s; }
+.chapter-read-card:active { transform: scale(0.97); }
+.chapter-read-emoji { font-size: 36px; flex-shrink: 0; }
+.chapter-read-info { flex: 1; }
+.chapter-read-title { font-size: 16px; font-weight: 700; }
+.chapter-read-desc { font-size: 13px; color: var(--color-text-light); margin-top: 2px; }
+.chapter-read-progress { font-size: 12px; color: var(--color-secondary); margin-top: 4px; }
+
+/* ============ 阅读正文页 ============ */
+.reader-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.reader-font-controls { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: var(--radius-sm); padding: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.reader-font-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; font-weight: 700; background: #fff; }
+.reader-font-btn:active { background: var(--color-bg); }
+.reader-font-size { font-size: 12px; color: var(--color-text-light); min-width: 30px; text-align: center; }
+.reader-content { background: #fff; border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); line-height: 2.0; }
+.reader-paragraph { margin-bottom: 16px; text-indent: 2em; text-align: justify; }
+.reading-word { display: inline; cursor: pointer; transition: background 0.15s; border-radius: 3px; padding: 1px 0; }
+.reading-word:active { background: rgba(255,140,66,0.2); }
+.reading-word.in-vocab { border-bottom: 1.5px solid var(--color-primary); }
+.reading-word.in-wordbook { background: rgba(255,215,0,0.25); }
+
+/* ============ 单词释义弹窗 ============ */
+.word-modal-box { background: #fff; border-radius: var(--radius-lg); padding: 26px 22px; width: 100%; max-width: 340px; animation: popIn 0.3s ease; }
+.word-modal-word { font-size: 26px; font-weight: 700; text-align: center; color: var(--color-text); }
+.word-modal-phonetic { font-size: 14px; color: var(--color-text-light); text-align: center; margin: 6px 0 4px; }
+.word-modal-trans { font-size: 16px; color: var(--color-primary); text-align: center; font-weight: 500; margin-bottom: 16px; }
+.word-modal-pron-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.word-pron-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: var(--radius-sm); background: var(--color-bg); font-size: 12px; color: var(--color-text); }
+.word-pron-btn:active { transform: scale(0.95); }
+.word-pron-btn .flag { font-size: 22px; }
+.word-pron-btn.playing { background: rgba(74,144,226,0.15); }
+.word-modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.word-modal-link { text-align: center; font-size: 13px; color: var(--color-secondary); padding: 10px; text-decoration: none; background: var(--color-bg); border-radius: var(--radius-sm); cursor: pointer; transition: background 0.2s; }
+.word-modal-link:active { background: rgba(74,144,226,0.15); }
+.word-modal-link.expanded { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+/* 内嵌展开模块 */
+.word-modal-expand {
+  background: var(--color-bg); border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  overflow: hidden; max-height: 0; transition: max-height 0.3s ease;
+}
+.word-modal-expand.open { max-height: 300px; overflow-y: auto; }
+.word-modal-expand-inner { padding: 12px; }
+.word-modal-expand audio { width: 100%; outline: none; }
+.word-modal-expand iframe { width: 100%; height: 240px; border: none; border-radius: var(--radius-sm); background: #fff; }
+.word-modal-example {
+  background: var(--color-bg); border-radius: var(--radius-sm); padding: 12px 14px;
+  margin-bottom: 12px; font-size: 13px; line-height: 1.6;
+}
+.word-modal-example-label { font-size: 11px; color: var(--color-secondary); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.word-modal-example-en { color: var(--color-text); font-style: italic; margin-bottom: 4px; }
+.word-modal-example-en .ex-word { background: rgba(255,140,66,0.2); border-radius: 3px; padding: 0 3px; font-weight: 600; font-style: normal; }
+.word-modal-example-cn { color: var(--color-text-light); font-size: 12px; }
+/* 弹窗可滚动 */
+.modal-box { max-height: 85vh; overflow-y: auto; }
+
+/* ============ 生词本页 ============ */
+.wordbook-item { display: flex; align-items: center; justify-content: space-between; background: #FFF8F0; border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; }
+.wordbook-item-info { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.wordbook-item-word { font-size: 16px; font-weight: 700; }
+.wordbook-item-trans { font-size: 13px; color: var(--color-primary); }
+.wordbook-item-actions { display: flex; gap: 8px; align-items: center; }
+.wordbook-play-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--color-secondary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.wordbook-del-btn { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--color-danger); display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+/* ============ 发音练习 ============ */
+.speaking-chapter-card { display: flex; align-items: center; gap: 14px; background: #FFF8F0; border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; }
+.speaking-chapter-card:active { transform: scale(0.97); }
+.speaking-chapter-emoji { font-size: 28px; }
+.speaking-chapter-title { font-size: 15px; font-weight: 600; }
+.speaking-chapter-desc { font-size: 12px; color: var(--color-text-light); }
+.record-btn { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; margin: 0 auto; box-shadow: 0 6px 20px rgba(255,140,66,0.35); transition: transform 0.12s; }
+.record-btn:active { transform: scale(0.95); }
+.record-btn.recording { background: linear-gradient(135deg, var(--color-danger), #FF6B6B); animation: recordPulse 1.2s ease infinite; }
+@keyframes recordPulse { 0%,100%{box-shadow:0 6px 20px rgba(255,77,79,0.35)} 50%{box-shadow:0 6px 30px rgba(255,77,79,0.6)} }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 页面 1: 首页 page-home -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+  <div class="home-header">
+    <div class="logo-circle">🚂</div>
+    <div class="app-title">棚车少年第一季</div>
+    <div class="app-subtitle">词汇句型闯关</div>
+  </div>
+
+  <div class="card">
+    <span class="today-card-label">📚 今日词汇</span>
+    <div id="todayVocabArea"></div>
+    <div class="today-divider"></div>
+    <span class="today-card-label">💬 今日句型</span>
+    <div id="todayPatternArea"></div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="showPage('page-learn')">开始学习</button>
+    <button class="btn btn-secondary" onclick="showPage('page-reading')">📖 英文阅读</button>
+    <button class="btn btn-outline" onclick="showPage('page-select')">游戏大厅</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 2: 学习页 page-learn -->
+<!-- ============================================================ -->
+<div class="page" id="page-learn">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-home')">‹</div>
+    <div class="navbar-title">学习中心</div>
+  </div>
+
+  <div class="tabs-bar">
+    <div class="tab-item active" id="tab-vocab" onclick="switchLearnTab('vocab')">📚 词汇</div>
+    <div class="tab-item" id="tab-pattern" onclick="switchLearnTab('pattern')">💬 句型</div>
+  </div>
+
+  <div id="learnVocabList"></div>
+  <div id="learnPatternList" style="display:none"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 3: 内容选择页 page-select -->
+<!-- ============================================================ -->
+<div class="page" id="page-select">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-home')">‹</div>
+    <div class="navbar-title">选择练习内容</div>
+  </div>
+
+  <span class="select-title">选择本轮练习内容</span>
+  <span class="select-desc">勾选章节，系统将自动加载该章节的词汇与句型</span>
+
+  <div class="chapter-grid" id="chapterGrid"></div>
+
+  <div class="select-stats">
+    <span class="select-stat-text" id="selectStatsVocab">已选词汇：0 个</span>
+    <span class="select-stat-text">|</span>
+    <span class="select-stat-text" id="selectStatsPattern">已选句型：0 个</span>
+  </div>
+
+  <div class="bottom-fixed">
+    <button class="btn btn-primary" onclick="confirmSelection()">确认选择，进入大厅</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 4: 游戏大厅 page-hall -->
+<!-- ============================================================ -->
+<div class="page" id="page-hall">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-select')">‹</div>
+    <div class="navbar-title">游戏大厅</div>
+  </div>
+
+  <div class="hall-status">
+    <span class="hall-status-label">当前词库：</span>
+    <span class="hall-status-chip" id="hallChapterLabel">未选择</span>
+  </div>
+
+  <div class="hall-title">选择一个游戏开始闯关吧！</div>
+
+  <div class="game-grid">
+    <div class="game-card" onclick="startGame('match')">
+      <div class="game-emoji">🐑</div>
+      <div class="game-name">羊了个羊</div>
+      <div class="game-desc">配对消除</div>
+    </div>
+    <div class="game-card" onclick="startGame('fill')">
+      <div class="game-emoji">🦢</div>
+      <div class="game-name">抓大鹅</div>
+      <div class="game-desc">单词填空</div>
+    </div>
+    <div class="game-card" onclick="startGame('goban')">
+      <div class="game-emoji">♟️</div>
+      <div class="game-name">五子棋</div>
+      <div class="game-desc">答题对战</div>
+    </div>
+    <div class="game-card" onclick="showPage('page-speaking')">
+      <div class="game-emoji">🎙️</div>
+      <div class="game-name">口语练习</div>
+      <div class="game-desc">跟读录音评分</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 5: 羊了个羊 page-game-match -->
+<!-- ============================================================ -->
+<div class="page" id="page-game-match">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-hall')">‹</div>
+    <div class="navbar-title">🐑 羊了个羊</div>
+  </div>
+
+  <div class="game-status-bar">
+    <span class="score" id="matchScore">得分：0</span>
+    <span class="progress" id="matchProgress">0/0 配对</span>
+  </div>
+
+  <div class="match-grid" id="matchGrid"></div>
+
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="initMatchGame()">重新开始</button>
+    <button class="btn btn-outline" onclick="showPage('page-hall')">返回大厅</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 6: 抓大鹅 page-game-fill -->
+<!-- ============================================================ -->
+<div class="page" id="page-game-fill">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-hall')">‹</div>
+    <div class="navbar-title">🦢 抓大鹅</div>
+  </div>
+
+  <div class="game-status-bar">
+    <span class="score" id="fillQIndex">第 1/5 题</span>
+    <div class="goose-row">
+      <span class="goose-emoji">🦢</span>
+      <span class="progress" id="fillCorrectCount">已抓到 0/5</span>
+    </div>
+  </div>
+
+  <div class="card fill-question-card" id="fillQuestionCard">
+    <div class="fill-q-label">填入正确的单词：</div>
+    <div class="fill-blank-sentence" id="fillBlankSentence"></div>
+    <div class="fill-pattern-cn" id="fillPatternCn"></div>
+  </div>
+
+  <div class="fill-options" id="fillOptions"></div>
+
+  <div class="btn-group" style="margin-top:24px">
+    <button class="btn btn-secondary" onclick="initFillGame()">重新开始</button>
+    <button class="btn btn-outline" onclick="showPage('page-hall')">返回大厅</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 7: 五子棋 page-game-goban -->
+<!-- ============================================================ -->
+<div class="page" id="page-game-goban">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-hall')">‹</div>
+    <div class="navbar-title">♟️ 五子棋</div>
+  </div>
+
+  <div class="game-status-bar">
+    <div id="gobanTurnBadge" class="goban-turn-badge black-turn">
+      <div class="turn-stone black"></div>
+      <span>你的回合</span>
+    </div>
+    <div class="goban-score">
+      <span>黑 <span id="gobanBlackScore">0</span></span>
+      <span>白 <span id="gobanWhiteScore">0</span></span>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board" id="gobanBoard"></div>
+  </div>
+
+  <div class="goban-hint">点击交叉点答题，答对才能落子</div>
+
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="initGobanGame()">重新开始</button>
+    <button class="btn btn-outline" onclick="showPage('page-hall')">返回大厅</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 8: 个人页 page-profile -->
+<!-- ============================================================ -->
+<div class="page" id="page-profile">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-home')">‹</div>
+    <div class="navbar-title">我的</div>
+  </div>
+
+  <div class="profile-header">
+    <div class="profile-avatar">🧑‍🎓</div>
+    <div class="profile-name">学习小达人</div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="profile-stat-card">
+      <div class="profile-stat-num" id="profileTotalVocab">0</div>
+      <div class="profile-stat-label">总词汇量</div>
+    </div>
+    <div class="profile-stat-card">
+      <div class="profile-stat-num" id="profileFavCount">0</div>
+      <div class="profile-stat-label">已收藏</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">🏆 游戏最高分</span>
+    <div class="score-row"><span class="sg">🐑 羊了个羊</span><span class="sv" id="scoreMatch">0</span></div>
+    <div class="score-row"><span class="sg">🦢 抓大鹅</span><span class="sv" id="scoreFill">0</span></div>
+    <div class="score-row"><span class="sg">♟️ 五子棋</span><span class="sv" id="scoreGoban">0</span></div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">⭐ 我的收藏</span>
+    <div id="profileFavList"></div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">📓 生词本（阅读收集）</span>
+    <div id="profileWordbookSummary"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 9: 阅读工作台 page-reading -->
+<!-- ============================================================ -->
+<div class="page" id="page-reading">
+  <div class="reading-header">
+    <div class="reading-title">📖 阅读工作台</div>
+    <div class="reading-subtitle">棚车少年第一季 · 全英文阅读</div>
+  </div>
+
+  <div class="reading-entry-btn" onclick="showPage('page-wordbook')">
+    <span style="font-size:22px">📓</span>
+    <span>我的生词本</span>
+    <span id="wordbookCount" style="margin-left:auto;background:rgba(255,255,255,0.3);padding:2px 10px;border-radius:12px;font-size:13px">0</span>
+  </div>
+
+  <div id="readingChapterList"></div>
+
+  <div class="btn-group">
+    <button class="btn btn-secondary" onclick="showPage('page-speaking')">🎙️ 口语练习</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 10: 阅读正文 page-reader -->
+<!-- ============================================================ -->
+<div class="page" id="page-reader">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-reading')">‹</div>
+    <div class="navbar-title" id="readerChapterTitle">阅读</div>
+  </div>
+
+  <div class="reader-toolbar">
+    <div class="reader-font-controls">
+      <div class="reader-font-btn" onclick="adjustReaderFont(-1)">A-</div>
+      <span class="reader-font-size" id="readerFontSizeLabel">17px</span>
+      <div class="reader-font-btn" onclick="adjustReaderFont(1)">A+</div>
+    </div>
+    <div class="reader-font-controls">
+      <div class="reader-font-btn" onclick="toggleReaderLang()" id="readerLangBtn" style="font-size:12px;white-space:nowrap;padding:0 8px">🇺🇸 美式</div>
+    </div>
+  </div>
+
+  <div class="reader-content" id="readerContent" style="font-size:17px"></div>
+
+  <div class="btn-group" style="margin-top:20px">
+    <button class="btn btn-secondary" onclick="showPage('page-speaking')">🎙️ 练习本章口语</button>
+    <button class="btn btn-outline" onclick="goNextChapter()" id="readerNextBtn">📖 下一章</button>
+    <button class="btn btn-outline" onclick="showPage('page-reading')">返回章节列表</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 11: 生词本 page-wordbook -->
+<!-- ============================================================ -->
+<div class="page" id="page-wordbook">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-reading')">‹</div>
+    <div class="navbar-title">📓 生词本</div>
+  </div>
+
+  <div class="card">
+    <span class="section-title">从阅读中收集的生词</span>
+    <div id="wordbookList"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 页面 12: 发音练习 page-speaking -->
+<!-- ============================================================ -->
+<div class="page" id="page-speaking">
+  <div class="navbar">
+    <div class="navbar-back" onclick="showPage('page-reading')">‹</div>
+    <div class="navbar-title" id="speakingTitle">🎙️ 发音练习</div>
+  </div>
+
+  <div class="card" id="speakingChapterSelect">
+    <span class="section-title">选择练习章节</span>
+    <div id="speakingChapterList"></div>
+  </div>
+
+  <div id="speakingPracticeArea" style="display:none">
+    <div class="game-status-bar">
+      <span class="progress" id="speakingProgress">第 1/5 句</span>
+      <span class="score" id="speakingScore">⭐ 0</span>
+    </div>
+
+    <div class="card">
+      <span class="section-title">📖 原文句子</span>
+      <div id="speakingSentence" style="font-size:17px;line-height:1.7;font-weight:600;margin-bottom:10px"></div>
+      <div id="speakingSentenceCn" style="font-size:13px;color:var(--color-text-light)"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-title">🔊 标准发音</span>
+      <button class="btn btn-secondary" onclick="playStandardSentence()">▶ 播放标准发音</button>
+    </div>
+
+    <div class="card">
+      <span class="section-title">🎤 跟读录音</span>
+      <div id="recordArea" style="text-align:center;padding:16px 0">
+        <div id="recordBtn" class="record-btn" onclick="toggleRecording()">
+          <span id="recordIcon" style="font-size:28px">🎤</span>
+          <span id="recordText" style="font-size:11px">开始录音</span>
+        </div>
+        <div id="recordTimer" style="font-size:13px;color:var(--color-text-light);margin-top:10px"></div>
+        <canvas id="waveCanvas" width="280" height="40" style="margin-top:10px;display:none"></canvas>
+      </div>
+    </div>
+
+    <div class="card" id="playbackCard" style="display:none">
+      <span class="section-title">📊 对比评分</span>
+      <div id="scoreDisplay" style="text-align:center;margin-bottom:14px">
+        <div id="scoreStars" style="font-size:28px;margin-bottom:6px"></div>
+        <div id="scoreDetail" style="font-size:13px;color:var(--color-text-light)"></div>
+      </div>
+      <audio id="playbackAudio" controls style="width:100%;margin-bottom:12px"></audio>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline" style="flex:1" onclick="retrySpeaking()">重新录音</button>
+        <button class="btn btn-primary" style="flex:1" onclick="nextSpeaking()">下一句</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 底部 Tab 栏 -->
+<!-- ============================================================ -->
+<div class="tabbar" id="tabbar">
+  <div class="tabbar-item active" onclick="showPage('page-home')" data-page="page-home">
+    <span class="tabbar-icon">🏠</span><span>首页</span>
+  </div>
+  <div class="tabbar-item" onclick="showPage('page-learn')" data-page="page-learn">
+    <span class="tabbar-icon">📚</span><span>学习</span>
+  </div>
+  <div class="tabbar-item" onclick="showPage('page-reading')" data-page="page-reading">
+    <span class="tabbar-icon">📖</span><span>阅读</span>
+  </div>
+  <div class="tabbar-item" onclick="showPage('page-select')" data-page="page-select">
+    <span class="tabbar-icon">🎮</span><span>游戏</span>
+  </div>
+  <div class="tabbar-item" onclick="showPage('page-profile')" data-page="page-profile">
+    <span class="tabbar-icon">👤</span><span>我的</span>
+  </div>
+</div>
+
+<!-- ============ 动态容器：Toast / 模态框 ============ -->
+<div id="toastContainer"></div>
+<div id="modalContainer"></div>
+<div id="patternToastContainer"></div>
+
+<script>
+/* ================================================================
+   核心数据 & Mock 数据
+   ================================================================ */
+
+// ---------- 章节数据 ----------
+// 17 章数据 - 棚车少年第一季
+
+// ---------- 章节列表 ----------
+const chapters = [
+  { id: 1,  title: 'Chapter 1: The Boxcar' },
+  { id: 2,  title: 'Chapter 2: The Garden' },
+  { id: 3,  title: 'Chapter 3: The Stream' },
+  { id: 4,  title: 'Chapter 4: Henry Goes Exploring' },
+  { id: 5,  title: 'Chapter 5: The Dog' },
+  { id: 6,  title: 'Chapter 6: A Big Dinner' },
+  { id: 7,  title: 'Chapter 7: A Queer Noise' },
+  { id: 8,  title: 'Chapter 8: Going to the Fair' },
+  { id: 9,  title: 'Chapter 9: The Race' },
+  { id: 10, title: 'Chapter 10: The Hospital' },
+  { id: 11, title: 'Chapter 11: A New Home' },
+  { id: 12, title: 'Chapter 12: Rainy Days' },
+  { id: 13, title: 'Chapter 13: The Treasure' },
+  { id: 14, title: 'Chapter 14: The Surprise' },
+  { id: 15, title: 'Chapter 15: The Letter' },
+  { id: 16, title: 'Chapter 16: The Visitor' },
+  { id: 17, title: 'Chapter 17: Grandfather' }
+]
+
+// ---------- 词汇（每章15个，共255个） ----------
+const vocab_ch1 = [
+  { id: 101, word: 'boxcar', phonetic: '/ˈbɒkskɑː/', translation: '棚车', chapterId: 1 },
+  { id: 102, word: 'woods', phonetic: '/wʊdz/', translation: '树林', chapterId: 1 },
+  { id: 103, word: 'bakery', phonetic: '/ˈbeɪkəri/', translation: '面包店', chapterId: 1 },
+  { id: 104, word: 'dough', phonetic: '/dəʊ/', translation: '面团', chapterId: 1 },
+  { id: 105, word: 'hollow', phonetic: '/ˈhɒləʊ/', translation: '树洞', chapterId: 1 },
+  { id: 106, word: 'hay', phonetic: '/heɪ/', translation: '干草', chapterId: 1 },
+  { id: 107, word: 'pail', phonetic: '/peɪl/', translation: '水桶', chapterId: 1 },
+  { id: 108, word: 'brook', phonetic: '/brʊk/', translation: '小溪', chapterId: 1 },
+  { id: 109, word: 'log', phonetic: '/lɒɡ/', translation: '原木', chapterId: 1 },
+  { id: 110, word: 'sleep', phonetic: '/sliːp/', translation: '睡觉', chapterId: 1 },
+  { id: 111, word: 'hungry', phonetic: '/ˈhʌŋɡri/', translation: '饥饿的', chapterId: 1 },
+  { id: 112, word: 'run', phonetic: '/rʌn/', translation: '跑', chapterId: 1 },
+  { id: 113, word: 'found', phonetic: '/faʊnd/', translation: '找到', chapterId: 1 },
+  { id: 114, word: 'milk', phonetic: '/mɪlk/', translation: '牛奶', chapterId: 1 },
+  { id: 115, word: 'bread', phonetic: '/bred/', translation: '面包', chapterId: 1 }
+]
+const vocab_ch2 = [
+  { id: 201, word: 'garden', phonetic: '/ˈɡɑːdn/', translation: '花园', chapterId: 2 },
+  { id: 202, word: 'seed', phonetic: '/siːd/', translation: '种子', chapterId: 2 },
+  { id: 203, word: 'carrot', phonetic: '/ˈkærət/', translation: '胡萝卜', chapterId: 2 },
+  { id: 204, word: 'potato', phonetic: '/pəˈteɪtəʊ/', translation: '土豆', chapterId: 2 },
+  { id: 205, word: 'tomato', phonetic: '/təˈmɑːtəʊ/', translation: '番茄', chapterId: 2 },
+  { id: 206, word: 'water', phonetic: '/ˈwɔːtə/', translation: '浇水', chapterId: 2 },
+  { id: 207, word: 'grow', phonetic: '/ɡrəʊ/', translation: '生长', chapterId: 2 },
+  { id: 208, word: 'wheelbarrow', phonetic: '/ˈwiːlbærəʊ/', translation: '手推车', chapterId: 2 },
+  { id: 209, word: 'plant', phonetic: '/plɑːnt/', translation: '种植', chapterId: 2 },
+  { id: 210, word: 'vegetable', phonetic: '/ˈvedʒtəbl/', translation: '蔬菜', chapterId: 2 },
+  { id: 211, word: 'spring', phonetic: '/sprɪŋ/', translation: '春天', chapterId: 2 },
+  { id: 212, word: 'dirt', phonetic: '/dɜːt/', translation: '泥土', chapterId: 2 },
+  { id: 213, word: 'hoe', phonetic: '/həʊ/', translation: '锄头', chapterId: 2 },
+  { id: 214, word: 'hoeing', phonetic: '/ˈhəʊɪŋ/', translation: '锄地', chapterId: 2 },
+  { id: 215, word: 'cherry', phonetic: '/ˈtʃeri/', translation: '樱桃', chapterId: 2 }
+]
+const vocab_ch3 = [
+  { id: 301, word: 'stream', phonetic: '/striːm/', translation: '小溪', chapterId: 3 },
+  { id: 302, word: 'pool', phonetic: '/puːl/', translation: '水塘', chapterId: 3 },
+  { id: 303, word: 'swim', phonetic: '/swɪm/', translation: '游泳', chapterId: 3 },
+  { id: 304, word: 'boat', phonetic: '/bəʊt/', translation: '小船', chapterId: 3 },
+  { id: 305, word: 'hook', phonetic: '/hʊk/', translation: '鱼钩', chapterId: 3 },
+  { id: 306, word: 'fish', phonetic: '/fɪʃ/', translation: '鱼', chapterId: 3 },
+  { id: 307, word: 'line', phonetic: '/laɪn/', translation: '钓鱼线', chapterId: 3 },
+  { id: 308, word: 'pole', phonetic: '/pəʊl/', translation: '钓鱼竿', chapterId: 3 },
+  { id: 309, word: 'cold', phonetic: '/kəʊld/', translation: '冷的', chapterId: 3 },
+  { id: 310, word: 'deep', phonetic: '/diːp/', translation: '深的', chapterId: 3 },
+  { id: 311, word: 'sink', phonetic: '/sɪŋk/', translation: '下沉', chapterId: 3 },
+  { id: 312, word: 'float', phonetic: '/fləʊt/', translation: '漂浮', chapterId: 3 },
+  { id: 313, word: 'rock', phonetic: '/rɒk/', translation: '岩石', chapterId: 3 },
+  { id: 314, word: 'net', phonetic: '/net/', translation: '网', chapterId: 3 },
+  { id: 315, word: 'clean', phonetic: '/kliːn/', translation: '干净的', chapterId: 3 }
+]
+const vocab_ch4 = [
+  { id: 401, word: 'explore', phonetic: '/ɪkˈsplɔː/', translation: '探索', chapterId: 4 },
+  { id: 402, word: 'path', phonetic: '/pɑːθ/', translation: '小路', chapterId: 4 },
+  { id: 403, word: 'hill', phonetic: '/hɪl/', translation: '小山', chapterId: 4 },
+  { id: 404, word: 'cave', phonetic: '/keɪv/', translation: '山洞', chapterId: 4 },
+  { id: 405, word: 'fear', phonetic: '/fɪə/', translation: '害怕', chapterId: 4 },
+  { id: 406, word: 'brave', phonetic: '/breɪv/', translation: '勇敢的', chapterId: 4 },
+  { id: 407, word: 'treasure', phonetic: '/ˈtreʒə/', translation: '宝藏', chapterId: 4 },
+  { id: 408, word: 'forest', phonetic: '/ˈfɒrɪst/', translation: '森林', chapterId: 4 },
+  { id: 409, word: 'climb', phonetic: '/klaɪm/', translation: '爬', chapterId: 4 },
+  { id: 410, word: 'view', phonetic: '/vjuː/', translation: '风景', chapterId: 4 },
+  { id: 411, word: 'discover', phonetic: '/dɪˈskʌvə/', translation: '发现', chapterId: 4 },
+  { id: 412, word: 'map', phonetic: '/mæp/', translation: '地图', chapterId: 4 },
+  { id: 413, word: 'mark', phonetic: '/mɑːk/', translation: '标记', chapterId: 4 },
+  { id: 414, word: 'safe', phonetic: '/seɪf/', translation: '安全的', chapterId: 4 },
+  { id: 415, word: 'return', phonetic: '/rɪˈtɜːn/', translation: '返回', chapterId: 4 }
+]
+const vocab_ch5 = [
+  { id: 501, word: 'dog', phonetic: '/dɒɡ/', translation: '狗', chapterId: 5 },
+  { id: 502, word: 'watch', phonetic: '/wɒtʃ/', translation: '看守', chapterId: 5 },
+  { id: 503, word: 'friend', phonetic: '/frend/', translation: '朋友', chapterId: 5 },
+  { id: 504, word: 'bark', phonetic: '/bɑːk/', translation: '吠叫', chapterId: 5 },
+  { id: 505, word: 'tail', phonetic: '/teɪl/', translation: '尾巴', chapterId: 5 },
+  { id: 506, word: 'lost', phonetic: '/lɒst/', translation: '迷路的', chapterId: 5 },
+  { id: 507, word: 'search', phonetic: '/sɜːtʃ/', translation: '搜寻', chapterId: 5 },
+  { id: 508, word: 'worry', phonetic: '/ˈwʌri/', translation: '担心', chapterId: 5 },
+  { id: 509, word: 'happy', phonetic: '/ˈhæpi/', translation: '开心的', chapterId: 5 },
+  { id: 510, word: 'care', phonetic: '/keə/', translation: '照顾', chapterId: 5 },
+  { id: 511, word: 'feed', phonetic: '/fiːd/', translation: '喂食', chapterId: 5 },
+  { id: 512, word: 'name', phonetic: '/neɪm/', translation: '名字', chapterId: 5 },
+  { id: 513, word: 'wild', phonetic: '/waɪld/', translation: '野生的', chapterId: 5 },
+  { id: 514, word: 'follow', phonetic: '/ˈfɒləʊ/', translation: '跟随', chapterId: 5 },
+  { id: 515, word: 'lick', phonetic: '/lɪk/', translation: '舔', chapterId: 5 }
+]
+const vocab_ch6 = [
+  { id: 601, word: 'dinner', phonetic: '/ˈdɪnə/', translation: '晚餐', chapterId: 6 },
+  { id: 602, word: 'soup', phonetic: '/suːp/', translation: '汤', chapterId: 6 },
+  { id: 603, word: 'cook', phonetic: '/kʊk/', translation: '烹饪', chapterId: 6 },
+  { id: 604, word: 'fire', phonetic: '/ˈfaɪə/', translation: '火', chapterId: 6 },
+  { id: 605, word: 'pot', phonetic: '/pɒt/', translation: '锅', chapterId: 6 },
+  { id: 606, word: 'stew', phonetic: '/stjuː/', translation: '炖菜', chapterId: 6 },
+  { id: 607, word: 'meat', phonetic: '/miːt/', translation: '肉', chapterId: 6 },
+  { id: 608, word: 'salt', phonetic: '/sɔːlt/', translation: '盐', chapterId: 6 },
+  { id: 609, word: 'spoon', phonetic: '/spuːn/', translation: '勺子', chapterId: 6 },
+  { id: 610, word: 'bowl', phonetic: '/bəʊl/', translation: '碗', chapterId: 6 },
+  { id: 611, word: 'taste', phonetic: '/teɪst/', translation: '品尝', chapterId: 6 },
+  { id: 612, word: 'delicious', phonetic: '/dɪˈlɪʃəs/', translation: '美味的', chapterId: 6 },
+  { id: 613, word: 'share', phonetic: '/ʃeə/', translation: '分享', chapterId: 6 },
+  { id: 614, word: 'table', phonetic: '/ˈteɪbl/', translation: '桌子', chapterId: 6 },
+  { id: 615, word: 'full', phonetic: '/fʊl/', translation: '饱的', chapterId: 6 }
+]
+const vocab_ch7 = [
+  { id: 701, word: 'noise', phonetic: '/nɔɪz/', translation: '声响', chapterId: 7 },
+  { id: 702, word: 'night', phonetic: '/naɪt/', translation: '夜晚', chapterId: 7 },
+  { id: 703, word: 'afraid', phonetic: '/əˈfreɪd/', translation: '害怕的', chapterId: 7 },
+  { id: 704, word: 'dark', phonetic: '/dɑːk/', translation: '黑暗的', chapterId: 7 },
+  { id: 705, word: 'sound', phonetic: '/saʊnd/', translation: '声音', chapterId: 7 },
+  { id: 706, word: 'listen', phonetic: '/ˈlɪsn/', translation: '听', chapterId: 7 },
+  { id: 707, word: 'wind', phonetic: '/wɪnd/', translation: '风', chapterId: 7 },
+  { id: 708, word: 'branch', phonetic: '/brɑːntʃ/', translation: '树枝', chapterId: 7 },
+  { id: 709, word: 'outside', phonetic: '/ˌaʊtˈsaɪd/', translation: '外面', chapterId: 7 },
+  { id: 710, word: 'inside', phonetic: '/ˌɪnˈsaɪd/', translation: '里面', chapterId: 7 },
+  { id: 711, word: 'strange', phonetic: '/streɪndʒ/', translation: '奇怪的', chapterId: 7 },
+  { id: 712, word: 'animal', phonetic: '/ˈænɪml/', translation: '动物', chapterId: 7 },
+  { id: 713, word: 'scared', phonetic: '/skeəd/', translation: '惊恐的', chapterId: 7 },
+  { id: 714, word: 'brave', phonetic: '/breɪv/', translation: '勇敢的', chapterId: 7 },
+  { id: 715, word: 'quiet', phonetic: '/ˈkwaɪət/', translation: '安静的', chapterId: 7 }
+]
+const vocab_ch8 = [
+  { id: 801, word: 'fair', phonetic: '/feə/', translation: '集市', chapterId: 8 },
+  { id: 802, word: 'walk', phonetic: '/wɔːk/', translation: '走路', chapterId: 8 },
+  { id: 803, word: 'town', phonetic: '/taʊn/', translation: '镇上', chapterId: 8 },
+  { id: 804, word: 'crowd', phonetic: '/kraʊd/', translation: '人群', chapterId: 8 },
+  { id: 805, word: 'tent', phonetic: '/tent/', translation: '帐篷', chapterId: 8 },
+  { id: 806, word: 'sell', phonetic: '/sel/', translation: '卖', chapterId: 8 },
+  { id: 807, word: 'buy', phonetic: '/baɪ/', translation: '买', chapterId: 8 },
+  { id: 808, word: 'prize', phonetic: '/praɪz/', translation: '奖品', chapterId: 8 },
+  { id: 809, word: 'game', phonetic: '/ɡeɪm/', translation: '游戏', chapterId: 8 },
+  { id: 810, word: 'win', phonetic: '/wɪn/', translation: '赢', chapterId: 8 },
+  { id: 811, word: 'money', phonetic: '/ˈmʌni/', translation: '钱', chapterId: 8 },
+  { id: 812, word: 'flag', phonetic: '/flæɡ/', translation: '旗帜', chapterId: 8 },
+  { id: 813, word: 'horse', phonetic: '/hɔːs/', translation: '马', chapterId: 8 },
+  { id: 814, word: 'ride', phonetic: '/raɪd/', translation: '骑', chapterId: 8 },
+  { id: 815, word: 'fun', phonetic: '/fʌn/', translation: '乐趣', chapterId: 8 }
+]
+const vocab_ch9 = [
+  { id: 901, word: 'race', phonetic: '/reɪs/', translation: '比赛', chapterId: 9 },
+  { id: 902, word: 'fast', phonetic: '/fɑːst/', translation: '快的', chapterId: 9 },
+  { id: 903, word: 'run', phonetic: '/rʌn/', translation: '跑', chapterId: 9 },
+  { id: 904, word: 'boy', phonetic: '/bɔɪ/', translation: '男孩', chapterId: 9 },
+  { id: 905, word: 'field', phonetic: '/fiːld/', translation: '田野', chapterId: 9 },
+  { id: 906, word: 'win', phonetic: '/wɪn/', translation: '获胜', chapterId: 9 },
+  { id: 907, word: 'lose', phonetic: '/luːz/', translation: '输', chapterId: 9 },
+  { id: 908, word: 'medal', phonetic: '/ˈmedl/', translation: '奖牌', chapterId: 9 },
+  { id: 909, word: 'crowd', phonetic: '/kraʊd/', translation: '观众', chapterId: 9 },
+  { id: 910, word: 'cheer', phonetic: '/tʃɪə/', translation: '欢呼', chapterId: 9 },
+  { id: 911, word: 'sweat', phonetic: '/swet/', translation: '汗水', chapterId: 9 },
+  { id: 912, word: 'breath', phonetic: '/breθ/', translation: '呼吸', chapterId: 9 },
+  { id: 913, word: 'strong', phonetic: '/strɒŋ/', translation: '强壮的', chapterId: 9 },
+  { id: 914, word: 'proud', phonetic: '/praʊd/', translation: '骄傲的', chapterId: 9 },
+  { id: 915, word: 'finish', phonetic: '/ˈfɪnɪʃ/', translation: '终点', chapterId: 9 }
+]
+const vocab_ch10 = [
+  { id: 1001, word: 'hospital', phonetic: '/ˈhɒspɪtl/', translation: '医院', chapterId: 10 },
+  { id: 1002, word: 'hurt', phonetic: '/hɜːt/', translation: '受伤', chapterId: 10 },
+  { id: 1003, word: 'doctor', phonetic: '/ˈdɒktə/', translation: '医生', chapterId: 10 },
+  { id: 1004, word: 'pain', phonetic: '/peɪn/', translation: '疼痛', chapterId: 10 },
+  { id: 1005, word: 'rest', phonetic: '/rest/', translation: '休息', chapterId: 10 },
+  { id: 1006, word: 'bandage', phonetic: '/ˈbændɪdʒ/', translation: '绷带', chapterId: 10 },
+  { id: 1007, word: 'worry', phonetic: '/ˈwʌri/', translation: '担心', chapterId: 10 },
+  { id: 1008, word: 'visit', phonetic: '/ˈvɪzɪt/', translation: '探望', chapterId: 10 },
+  { id: 1009, word: 'recover', phonetic: '/rɪˈkʌvə/', translation: '康复', chapterId: 10 },
+  { id: 1010, word: 'kind', phonetic: '/kaɪnd/', translation: '善良的', chapterId: 10 },
+  { id: 1011, word: 'nurse', phonetic: '/nɜːs/', translation: '护士', chapterId: 10 },
+  { id: 1012, word: 'medicine', phonetic: '/ˈmedsn/', translation: '药', chapterId: 10 },
+  { id: 1013, word: 'bed', phonetic: '/bed/', translation: '床', chapterId: 10 },
+  { id: 1014, word: 'wait', phonetic: '/weɪt/', translation: '等待', chapterId: 10 },
+  { id: 1015, word: 'hope', phonetic: '/həʊp/', translation: '希望', chapterId: 10 }
+]
+const vocab_ch11 = [
+  { id: 1101, word: 'home', phonetic: '/həʊm/', translation: '家', chapterId: 11 },
+  { id: 1102, word: 'room', phonetic: '/ruːm/', translation: '房间', chapterId: 11 },
+  { id: 1103, word: 'door', phonetic: '/dɔː/', translation: '门', chapterId: 11 },
+  { id: 1104, word: 'window', phonetic: '/ˈwɪndəʊ/', translation: '窗户', chapterId: 11 },
+  { id: 1105, word: 'furniture', phonetic: '/ˈfɜːnɪtʃə/', translation: '家具', chapterId: 11 },
+  { id: 1106, word: 'bed', phonetic: '/bed/', translation: '床', chapterId: 11 },
+  { id: 1107, word: 'move', phonetic: '/muːv/', translation: '搬家', chapterId: 11 },
+  { id: 1108, word: 'live', phonetic: '/lɪv/', translation: '居住', chapterId: 11 },
+  { id: 1109, word: 'happy', phonetic: '/ˈhæpi/', translation: '快乐的', chapterId: 11 },
+  { id: 1110, word: 'sad', phonetic: '/sæd/', translation: '难过的', chapterId: 11 },
+  { id: 1111, word: 'leave', phonetic: '/liːv/', translation: '离开', chapterId: 11 },
+  { id: 1112, word: 'stay', phonetic: '/steɪ/', translation: '留下', chapterId: 11 },
+  { id: 1113, word: 'new', phonetic: '/njuː/', translation: '新的', chapterId: 11 },
+  { id: 1114, word: 'old', phonetic: '/əʊld/', translation: '旧的', chapterId: 11 },
+  { id: 1115, word: 'belong', phonetic: '/bɪˈlɒŋ/', translation: '属于', chapterId: 11 }
+]
+const vocab_ch12 = [
+  { id: 1201, word: 'rain', phonetic: '/reɪn/', translation: '雨', chapterId: 12 },
+  { id: 1202, word: 'wet', phonetic: '/wet/', translation: '湿的', chapterId: 12 },
+  { id: 1203, word: 'umbrella', phonetic: '/ʌmˈbrelə/', translation: '雨伞', chapterId: 12 },
+  { id: 1204, word: 'indoor', phonetic: '/ˈɪndɔː/', translation: '室内的', chapterId: 12 },
+  { id: 1205, word: 'bored', phonetic: '/bɔːd/', translation: '无聊的', chapterId: 12 },
+  { id: 1206, word: 'draw', phonetic: '/drɔː/', translation: '画画', chapterId: 12 },
+  { id: 1207, word: 'read', phonetic: '/riːd/', translation: '阅读', chapterId: 12 },
+  { id: 1208, word: 'book', phonetic: '/bʊk/', translation: '书', chapterId: 12 },
+  { id: 1209, word: 'puzzle', phonetic: '/ˈpʌzl/', translation: '拼图', chapterId: 12 },
+  { id: 1210, word: 'story', phonetic: '/ˈstɔːri/', translation: '故事', chapterId: 12 },
+  { id: 1211, word: 'cloud', phonetic: '/klaʊd/', translation: '云', chapterId: 12 },
+  { id: 1212, word: 'storm', phonetic: '/stɔːm/', translation: '暴风雨', chapterId: 12 },
+  { id: 1213, word: 'thunder', phonetic: '/ˈθʌndə/', translation: '雷', chapterId: 12 },
+  { id: 1214, word: 'lightning', phonetic: '/ˈlaɪtnɪŋ/', translation: '闪电', chapterId: 12 },
+  { id: 1215, word: 'dry', phonetic: '/draɪ/', translation: '干的', chapterId: 12 }
+]
+const vocab_ch13 = [
+  { id: 1301, word: 'treasure', phonetic: '/ˈtreʒə/', translation: '宝藏', chapterId: 13 },
+  { id: 1302, word: 'box', phonetic: '/bɒks/', translation: '盒子', chapterId: 13 },
+  { id: 1303, word: 'gold', phonetic: '/ɡəʊld/', translation: '金子', chapterId: 13 },
+  { id: 1304, word: 'coin', phonetic: '/kɔɪn/', translation: '硬币', chapterId: 13 },
+  { id: 1305, word: 'dig', phonetic: '/dɪɡ/', translation: '挖', chapterId: 13 },
+  { id: 1306, word: 'hole', phonetic: '/həʊl/', translation: '洞', chapterId: 13 },
+  { id: 1307, word: 'ground', phonetic: '/ɡraʊnd/', translation: '地面', chapterId: 13 },
+  { id: 1308, word: 'hide', phonetic: '/haɪd/', translation: '藏', chapterId: 13 },
+  { id: 1309, word: 'find', phonetic: '/faɪnd/', translation: '找到', chapterId: 13 },
+  { id: 1310, word: 'secret', phonetic: '/ˈsiːkrət/', translation: '秘密', chapterId: 13 },
+  { id: 1311, word: 'old', phonetic: '/əʊld/', translation: '古老的', chapterId: 13 },
+  { id: 1312, word: 'key', phonetic: '/kiː/', translation: '钥匙', chapterId: 13 },
+  { id: 1313, word: 'lock', phonetic: '/lɒk/', translation: '锁', chapterId: 13 },
+  { id: 1314, word: 'open', phonetic: '/ˈəʊpn/', translation: '打开', chapterId: 13 },
+  { id: 1315, word: 'surprise', phonetic: '/səˈpraɪz/', translation: '惊喜', chapterId: 13 }
+]
+const vocab_ch14 = [
+  { id: 1401, word: 'surprise', phonetic: '/səˈpraɪz/', translation: '惊喜', chapterId: 14 },
+  { id: 1402, word: 'gift', phonetic: '/ɡɪft/', translation: '礼物', chapterId: 14 },
+  { id: 1403, word: 'party', phonetic: '/ˈpɑːti/', translation: '聚会', chapterId: 14 },
+  { id: 1404, word: 'cake', phonetic: '/keɪk/', translation: '蛋糕', chapterId: 14 },
+  { id: 1405, word: 'candle', phonetic: '/ˈkændl/', translation: '蜡烛', chapterId: 14 },
+  { id: 1406, word: 'sing', phonetic: '/sɪŋ/', translation: '唱歌', chapterId: 14 },
+  { id: 1407, word: 'celebrate', phonetic: '/ˈselɪbreɪt/', translation: '庆祝', chapterId: 14 },
+  { id: 1408, word: 'laugh', phonetic: '/lɑːf/', translation: '笑', chapterId: 14 },
+  { id: 1409, word: 'smile', phonetic: '/smaɪl/', translation: '微笑', chapterId: 14 },
+  { id: 1410, word: 'wrap', phonetic: '/ræp/', translation: '包装', chapterId: 14 },
+  { id: 1411, word: 'ribbon', phonetic: '/ˈrɪbən/', translation: '丝带', chapterId: 14 },
+  { id: 1412, word: 'card', phonetic: '/kɑːd/', translation: '贺卡', chapterId: 14 },
+  { id: 1413, word: 'birthday', phonetic: '/ˈbɜːθdeɪ/', translation: '生日', chapterId: 14 },
+  { id: 1414, word: 'wish', phonetic: '/wɪʃ/', translation: '愿望', chapterId: 14 },
+  { id: 1415, word: 'blow', phonetic: '/bləʊ/', translation: '吹', chapterId: 14 }
+]
+const vocab_ch15 = [
+  { id: 1501, word: 'letter', phonetic: '/ˈletə/', translation: '信', chapterId: 15 },
+  { id: 1502, word: 'write', phonetic: '/raɪt/', translation: '写', chapterId: 15 },
+  { id: 1503, word: 'send', phonetic: '/send/', translation: '寄出', chapterId: 15 },
+  { id: 1504, word: 'mail', phonetic: '/meɪl/', translation: '邮件', chapterId: 15 },
+  { id: 1505, word: 'stamp', phonetic: '/stæmp/', translation: '邮票', chapterId: 15 },
+  { id: 1506, word: 'envelope', phonetic: '/ˈenvələʊp/', translation: '信封', chapterId: 15 },
+  { id: 1507, word: 'paper', phonetic: '/ˈpeɪpə/', translation: '纸', chapterId: 15 },
+  { id: 1508, word: 'pen', phonetic: '/pen/', translation: '钢笔', chapterId: 15 },
+  { id: 1509, word: 'word', phonetic: '/wɜːd/', translation: '词', chapterId: 15 },
+  { id: 1510, word: 'message', phonetic: '/ˈmesɪdʒ/', translation: '消息', chapterId: 15 },
+  { id: 1511, word: 'read', phonetic: '/riːd/', translation: '读', chapterId: 15 },
+  { id: 1512, word: 'news', phonetic: '/njuːz/', translation: '消息', chapterId: 15 },
+  { id: 1513, word: 'family', phonetic: '/ˈfæməli/', translation: '家人', chapterId: 15 },
+  { id: 1514, word: 'far', phonetic: '/fɑː/', translation: '远的', chapterId: 15 },
+  { id: 1515, word: 'reply', phonetic: '/rɪˈplaɪ/', translation: '回复', chapterId: 15 }
+]
+const vocab_ch16 = [
+  { id: 1601, word: 'visitor', phonetic: '/ˈvɪzɪtə/', translation: '访客', chapterId: 16 },
+  { id: 1602, word: 'knock', phonetic: '/nɒk/', translation: '敲门', chapterId: 16 },
+  { id: 1603, word: 'door', phonetic: '/dɔː/', translation: '门', chapterId: 16 },
+  { id: 1604, word: 'open', phonetic: '/ˈəʊpn/', translation: '打开', chapterId: 16 },
+  { id: 1605, word: 'stranger', phonetic: '/ˈstreɪndʒə/', translation: '陌生人', chapterId: 16 },
+  { id: 1606, word: 'welcome', phonetic: '/ˈwelkəm/', translation: '欢迎', chapterId: 16 },
+  { id: 1607, word: 'meet', phonetic: '/miːt/', translation: '遇见', chapterId: 16 },
+  { id: 1608, word: 'talk', phonetic: '/tɔːk/', translation: '交谈', chapterId: 16 },
+  { id: 1609, word: 'ask', phonetic: '/ɑːsk/', translation: '询问', chapterId: 16 },
+  { id: 1610, word: 'answer', phonetic: '/ˈɑːnsə/', translation: '回答', chapterId: 16 },
+  { id: 1611, word: 'kind', phonetic: '/kaɪnd/', translation: '友善的', chapterId: 16 },
+  { id: 1612, word: 'old', phonetic: '/əʊld/', translation: '年老的', chapterId: 16 },
+  { id: 1613, word: 'man', phonetic: '/mæn/', translation: '男人', chapterId: 16 },
+  { id: 1614, word: 'nervous', phonetic: '/ˈnɜːvəs/', translation: '紧张的', chapterId: 16 },
+  { id: 1615, word: 'trust', phonetic: '/trʌst/', translation: '信任', chapterId: 16 }
+]
+const vocab_ch17 = [
+  { id: 1701, word: 'grandfather', phonetic: '/ˈɡrænfɑːðə/', translation: '爷爷', chapterId: 17 },
+  { id: 1702, word: 'family', phonetic: '/ˈfæməli/', translation: '家庭', chapterId: 17 },
+  { id: 1703, word: 'love', phonetic: '/lʌv/', translation: '爱', chapterId: 17 },
+  { id: 1704, word: 'happy', phonetic: '/ˈhæpi/', translation: '幸福的', chapterId: 17 },
+  { id: 1705, word: 'tear', phonetic: '/tɪə/', translation: '眼泪', chapterId: 17 },
+  { id: 1706, word: 'hug', phonetic: '/hʌɡ/', translation: '拥抱', chapterId: 17 },
+  { id: 1707, word: 'smile', phonetic: '/smaɪl/', translation: '微笑', chapterId: 17 },
+  { id: 1708, word: 'kind', phonetic: '/kaɪnd/', translation: '慈祥的', chapterId: 17 },
+  { id: 1709, word: 'home', phonetic: '/həʊm/', translation: '家', chapterId: 17 },
+  { id: 1710, word: 'together', phonetic: '/təˈɡeðə/', translation: '一起', chapterId: 17 },
+  { id: 1711, word: 'forever', phonetic: '/fərˈevə/', translation: '永远', chapterId: 17 },
+  { id: 1712, word: 'safe', phonetic: '/seɪf/', translation: '安全的', chapterId: 17 },
+  { id: 1713, word: 'warm', phonetic: '/wɔːm/', translation: '温暖的', chapterId: 17 },
+  { id: 1714, word: 'goodbye', phonetic: '/ˌɡʊdˈbaɪ/', translation: '告别', chapterId: 17 },
+  { id: 1715, word: 'promise', phonetic: '/ˈprɒmɪs/', translation: '承诺', chapterId: 17 }
+]
+
+const vocabulary = [].concat(vocab_ch1,vocab_ch2,vocab_ch3,vocab_ch4,vocab_ch5,vocab_ch6,vocab_ch7,vocab_ch8,vocab_ch9,vocab_ch10,vocab_ch11,vocab_ch12,vocab_ch13,vocab_ch14,vocab_ch15,vocab_ch16,vocab_ch17)
+
+// 17章句型数据 - 每章10句，共170句
+
+const sent_ch1 = [
+  { id: 1011, sentence: 'The children found an old boxcar in the woods.', translation: '孩子们在树林里发现了一辆旧棚车。', highlight: 'boxcar', chapterId: 1 },
+  { id: 1012, sentence: 'They went to the bakery to buy some bread.', translation: '他们去面包店买了一些面包。', highlight: 'bakery', chapterId: 1 },
+  { id: 1013, sentence: 'The dog slept on the soft hay.', translation: '小狗睡在柔软的干草上。', highlight: 'hay', chapterId: 1 },
+  { id: 1014, sentence: 'Benny filled the pail with cool water.', translation: '本尼用凉水装满了水桶。', highlight: 'pail', chapterId: 1 },
+  { id: 1015, sentence: 'A little brook ran by the hollow tree.', translation: '一条小溪从空心树旁流过。', highlight: 'brook', chapterId: 1 },
+  { id: 1016, sentence: 'Jessie rolled a big log to the door.', translation: '杰西把一根大圆木滚到门口。', highlight: 'log', chapterId: 1 },
+  { id: 1017, sentence: 'The children were very hungry after running.', translation: '孩子们跑完后非常饿。', highlight: 'hungry', chapterId: 1 },
+  { id: 1018, sentence: 'Henry ran to the village to get milk.', translation: '亨利跑进村子去买牛奶。', highlight: 'milk', chapterId: 1 },
+  { id: 1019, sentence: 'Violet placed the warm bread on the log.', translation: '维奥莱特把温热的面包放在圆木上。', highlight: 'bread', chapterId: 1 },
+  { id: 1020, sentence: 'They made a soft bed with hay in the boxcar.', translation: '他们在棚车里用干草铺了张软床。', highlight: 'boxcar', chapterId: 1 }
+]
+const sent_ch2 = [
+  { id: 2011, sentence: 'The children made a garden near the boxcar.', translation: '孩子们在棚车附近开辟了一个花园。', highlight: 'garden', chapterId: 2 },
+  { id: 2012, sentence: 'Benny planted a tiny seed in the dirt.', translation: '本尼在泥土里种下了一粒小种子。', highlight: 'seed', chapterId: 2 },
+  { id: 2013, sentence: 'Jessie pulled up a big carrot from the garden.', translation: '杰西从花园里拔出一根大胡萝卜。', highlight: 'carrot', chapterId: 2 },
+  { id: 2014, sentence: 'Henry used a hoe to dig the dirt.', translation: '亨利用锄头翻土。', highlight: 'hoe', chapterId: 2 },
+  { id: 2015, sentence: 'A wheelbarrow helped them carry the dirt.', translation: '一辆手推车帮他们搬运泥土。', highlight: 'wheelbarrow', chapterId: 2 },
+  { id: 2016, sentence: 'Watch the vegetables grow in the spring!', translation: '看春天里的蔬菜生长吧！', highlight: 'grow', chapterId: 2 },
+  { id: 2017, sentence: 'The tomato turned red in the sun.', translation: '番茄在阳光下变红了。', highlight: 'tomato', chapterId: 2 },
+  { id: 2018, sentence: 'Violet watered the plants every morning.', translation: '维奥莱特每天早上给植物浇水。', highlight: 'water', chapterId: 2 },
+  { id: 2019, sentence: 'A cherry tree stood at the corner of the garden.', translation: '花园角落有一棵樱桃树。', highlight: 'cherry', chapterId: 2 },
+  { id: 2020, sentence: 'Henry was hoeing the garden all day.', translation: '亨利整天都在锄地。', highlight: 'hoeing', chapterId: 2 }
+]
+const sent_ch3 = [
+  { id: 3011, sentence: 'The children found a cool stream in the woods.', translation: '孩子们在树林里发现了一条凉爽的小溪。', highlight: 'stream', chapterId: 3 },
+  { id: 3012, sentence: 'They made a little pool with rocks.', translation: '他们用石头围出了一个小水塘。', highlight: 'pool', chapterId: 3 },
+  { id: 3013, sentence: 'Benny wanted to swim in the brook.', translation: '本尼想在小溪里游泳。', highlight: 'swim', chapterId: 3 },
+  { id: 3014, sentence: 'Henry made a boat from a log.', translation: '亨利用圆木做了一条小船。', highlight: 'boat', chapterId: 3 },
+  { id: 3015, sentence: 'He tied a hook to the fishing line.', translation: '他把鱼钩绑在钓鱼线上。', highlight: 'hook', chapterId: 3 },
+  { id: 3016, sentence: 'They caught two fish that afternoon.', translation: '那天下午他们钓到了两条鱼。', highlight: 'fish', chapterId: 3 },
+  { id: 3017, sentence: 'The fishing pole was long and thin.', translation: '钓鱼竿又长又细。', highlight: 'pole', chapterId: 3 },
+  { id: 3018, sentence: 'The water in the pool was cold and deep.', translation: '水塘里的水又冷又深。', highlight: 'deep', chapterId: 3 },
+  { id: 3019, sentence: 'The little boat began to float on the stream.', translation: '小船开始在溪流上漂浮。', highlight: 'float', chapterId: 3 },
+  { id: 3020, sentence: 'A net helped them catch the fish easily.', translation: '一张网帮他们轻松地抓到了鱼。', highlight: 'net', chapterId: 3 }
+]
+const sent_ch4 = [
+  { id: 4011, sentence: 'Henry decided to explore the forest alone.', translation: '亨利决定独自去森林探索。', highlight: 'explore', chapterId: 4 },
+  { id: 4012, sentence: 'He found a narrow path up the hill.', translation: '他找到了一条上山的窄路。', highlight: 'path', chapterId: 4 },
+  { id: 4013, sentence: 'From the top of the hill, the view was wonderful.', translation: '从山顶看去，风景很美。', highlight: 'hill', chapterId: 4 },
+  { id: 4014, sentence: 'The children were not afraid because they were brave.', translation: '孩子们不害怕，因为他们很勇敢。', highlight: 'brave', chapterId: 4 },
+  { id: 4015, sentence: 'Henry loved to climb the tall trees.', translation: '亨利喜欢爬高大的树。', highlight: 'climb', chapterId: 4 },
+  { id: 4016, sentence: 'They wanted to discover new places in the woods.', translation: '他们想在树林里发现新地方。', highlight: 'discover', chapterId: 4 },
+  { id: 4017, sentence: 'Henry made a map to mark the safe paths.', translation: '亨利画了张地图标记安全的路。', highlight: 'mark', chapterId: 4 },
+  { id: 4018, sentence: 'It was important to stay safe in the forest.', translation: '在森林里保持安全很重要。', highlight: 'safe', chapterId: 4 },
+  { id: 4019, sentence: 'They always return to the boxcar before dark.', translation: '他们总是在天黑前回到棚车。', highlight: 'return', chapterId: 4 },
+  { id: 4020, sentence: 'The forest was full of wonderful surprises.', translation: '森林里充满了奇妙的惊喜。', highlight: 'forest', chapterId: 4 }
+]
+const sent_ch5 = [
+  { id: 5011, sentence: 'A lost dog came to the boxcar one night.', translation: '一天晚上一只迷路的狗来到了棚车。', highlight: 'dog', chapterId: 5 },
+  { id: 5012, sentence: 'The dog began to bark at the strangers.', translation: '狗开始对陌生人吠叫。', highlight: 'bark', chapterId: 5 },
+  { id: 5013, sentence: 'Benny was happy to have a new friend.', translation: '本尼很高兴有了新朋友。', highlight: 'friend', chapterId: 5 },
+  { id: 5014, sentence: 'The dog wagged its tail and licked Benny.', translation: '狗摇着尾巴舔了舔本尼。', highlight: 'tail', chapterId: 5 },
+  { id: 5015, sentence: 'They named the dog Watch because it kept watch.', translation: '他们给狗取名叫Watch因为它会看守。', highlight: 'watch', chapterId: 5 },
+  { id: 5016, sentence: 'The children decided to take care of the dog.', translation: '孩子们决定照顾这只狗。', highlight: 'care', chapterId: 5 },
+  { id: 5017, sentence: 'They would feed the dog every day.', translation: '他们每天都会喂狗。', highlight: 'feed', chapterId: 5 },
+  { id: 5018, sentence: 'The wild dog became very gentle with them.', translation: '那只野狗对他们变得很温顺。', highlight: 'wild', chapterId: 5 },
+  { id: 5019, sentence: 'Watch would follow them everywhere they went.', translation: 'Watch会跟着他们去任何地方。', highlight: 'follow', chapterId: 5 },
+  { id: 5020, sentence: 'They did not worry anymore with Watch around.', translation: '有了Watch在身边他们不再担心了。', highlight: 'worry', chapterId: 5 }
+]
+const sent_ch6 = [
+  { id: 6011, sentence: 'The children cooked a big dinner together.', translation: '孩子们一起做了一顿丰盛的晚餐。', highlight: 'dinner', chapterId: 6 },
+  { id: 6012, sentence: 'Jessie made a hot soup in the pot.', translation: '杰西用锅做了热汤。', highlight: 'soup', chapterId: 6 },
+  { id: 6013, sentence: 'Henry made a fire to cook the stew.', translation: '亨利生火来炖菜。', highlight: 'fire', chapterId: 6 },
+  { id: 6014, sentence: 'The meat stew was very delicious.', translation: '炖肉非常美味。', highlight: 'stew', chapterId: 6 },
+  { id: 6015, sentence: 'Violet added some salt to the soup.', translation: '维奥莱特往汤里加了些盐。', highlight: 'salt', chapterId: 6 },
+  { id: 6016, sentence: 'They ate the food with a wooden spoon.', translation: '他们用木勺吃食物。', highlight: 'spoon', chapterId: 6 },
+  { id: 6017, sentence: 'Everyone had a bowl of hot stew.', translation: '每个人都有一碗热炖菜。', highlight: 'bowl', chapterId: 6 },
+  { id: 6018, sentence: 'The food tasted better when they shared it.', translation: '分享的食物尝起来更好吃。', highlight: 'share', chapterId: 6 },
+  { id: 6019, sentence: 'They sat around the table and ate.', translation: '他们围坐在桌子旁吃饭。', highlight: 'table', chapterId: 6 },
+  { id: 6020, sentence: 'After dinner, everyone felt full and happy.', translation: '晚餐后大家都觉得又饱又开心。', highlight: 'full', chapterId: 6 }
+]
+const sent_ch7 = [
+  { id: 7011, sentence: 'The children heard a strange noise in the dark.', translation: '孩子们在黑暗中听到了奇怪的声响。', highlight: 'noise', chapterId: 7 },
+  { id: 7012, sentence: 'Benny was afraid of the dark night.', translation: '本尼害怕黑暗的夜晚。', highlight: 'night', chapterId: 7 },
+  { id: 7013, sentence: 'They sat inside and listened to the sound.', translation: '他们坐在里面听那个声音。', highlight: 'sound', chapterId: 7 },
+  { id: 7014, sentence: 'The wind blew hard outside the boxcar.', translation: '风在棚车外面刮得很大。', highlight: 'wind', chapterId: 7 },
+  { id: 7015, sentence: 'A branch hit the roof of the boxcar.', translation: '一根树枝打到了棚车的屋顶。', highlight: 'branch', chapterId: 7 },
+  { id: 7016, sentence: 'Something was moving outside in the dark.', translation: '有什么东西在外面黑暗中移动。', highlight: 'outside', chapterId: 7 },
+  { id: 7017, sentence: 'They stayed inside and waited quietly.', translation: '他们待在里面安静地等待。', highlight: 'inside', chapterId: 7 },
+  { id: 7018, sentence: 'It was just a strange animal in the woods.', translation: '那只是树林里一只奇怪的动物。', highlight: 'animal', chapterId: 7 },
+  { id: 7019, sentence: 'The children were scared but tried to be brave.', translation: '孩子们很害怕但努力保持勇敢。', highlight: 'scared', chapterId: 7 },
+  { id: 7020, sentence: 'Soon everything became quiet again.', translation: '很快一切又变得安静了。', highlight: 'quiet', chapterId: 7 }
+]
+const sent_ch8 = [
+  { id: 8011, sentence: 'The children walked to the town to see the fair.', translation: '孩子们走路去镇上看集市。', highlight: 'fair', chapterId: 8 },
+  { id: 8012, sentence: 'The town was full of people and color.', translation: '镇上到处都是人和色彩。', highlight: 'town', chapterId: 8 },
+  { id: 8013, sentence: 'A big crowd gathered around the games.', translation: '一群人聚集在游戏周围。', highlight: 'crowd', chapterId: 8 },
+  { id: 8014, sentence: 'They saw many tents with colorful flags.', translation: '他们看到了很多挂着彩旗的帐篷。', highlight: 'flag', chapterId: 8 },
+  { id: 8015, sentence: 'People came to sell and buy many things.', translation: '人们来买卖很多东西。', highlight: 'buy', chapterId: 8 },
+  { id: 8016, sentence: 'Henry won a prize at the game.', translation: '亨利在游戏中赢了奖品。', highlight: 'prize', chapterId: 8 },
+  { id: 8017, sentence: 'They did not have much money to spend.', translation: '他们没有多少钱可以花。', highlight: 'money', chapterId: 8 },
+  { id: 8018, sentence: 'Benny got to ride a big horse.', translation: '本尼骑了一匹大马。', highlight: 'horse', chapterId: 8 },
+  { id: 8019, sentence: 'The fair was full of fun and games.', translation: '集市上到处都是乐趣和游戏。', highlight: 'fun', chapterId: 8 },
+  { id: 8020, sentence: 'They walked home tired but happy.', translation: '他们走路回家，很累但很开心。', highlight: 'walk', chapterId: 8 }
+]
+const sent_ch9 = [
+  { id: 9011, sentence: 'Henry entered a running race at the fair.', translation: '亨利在集市上参加了一场跑步比赛。', highlight: 'race', chapterId: 9 },
+  { id: 9012, sentence: 'He was very fast and ran hard.', translation: '他跑得很快很用力。', highlight: 'fast', chapterId: 9 },
+  { id: 9013, sentence: 'The other boys were strong too.', translation: '其他男孩也很强壮。', highlight: 'boy', chapterId: 9 },
+  { id: 9014, sentence: 'They ran across the open field.', translation: '他们跑过开阔的田野。', highlight: 'field', chapterId: 9 },
+  { id: 9015, sentence: 'The crowd began to cheer for Henry.', translation: '人群开始为亨利欢呼。', highlight: 'cheer', chapterId: 9 },
+  { id: 9016, sentence: 'Henry was sweating and out of breath.', translation: '亨利满头大汗气喘吁吁。', highlight: 'sweat', chapterId: 9 },
+  { id: 9017, sentence: 'He took a deep breath and ran faster.', translation: '他深吸一口气跑得更快了。', highlight: 'breath', chapterId: 9 },
+  { id: 9018, sentence: 'Henry was the first to reach the finish line.', translation: '亨利第一个到达终点线。', highlight: 'finish', chapterId: 9 },
+  { id: 9019, sentence: 'He won a silver medal for the race.', translation: '他赢得了一枚银牌。', highlight: 'medal', chapterId: 9 },
+  { id: 9020, sentence: 'The children were so proud of Henry.', translation: '孩子们为亨利感到骄傲。', highlight: 'proud', chapterId: 9 }
+]
+const sent_ch10 = [
+  { id: 10011, sentence: 'Henry hurt his leg and went to the hospital.', translation: '亨利伤了腿去了医院。', highlight: 'hospital', chapterId: 10 },
+  { id: 10012, sentence: 'The doctor said Henry needed to rest.', translation: '医生说亨利需要休息。', highlight: 'doctor', chapterId: 10 },
+  { id: 10013, sentence: 'Henry felt a lot of pain in his leg.', translation: '亨利的腿很疼。', highlight: 'pain', chapterId: 10 },
+  { id: 10014, sentence: 'A kind nurse put a bandage on his leg.', translation: '一位善良的护士给他腿上缠了绷带。', highlight: 'bandage', chapterId: 10 },
+  { id: 10015, sentence: 'The children worried about Henry a lot.', translation: '孩子们非常担心亨利。', highlight: 'worry', chapterId: 10 },
+  { id: 10016, sentence: 'They came to visit Henry every day.', translation: '他们每天来探望亨利。', highlight: 'visit', chapterId: 10 },
+  { id: 10017, sentence: 'The doctor gave Henry some medicine.', translation: '医生给亨利开了一些药。', highlight: 'medicine', chapterId: 10 },
+  { id: 10018, sentence: 'Henry had to stay in bed all day.', translation: '亨利必须整天待在床上。', highlight: 'bed', chapterId: 10 },
+  { id: 10019, sentence: 'They had to wait for Henry to recover.', translation: '他们必须等亨利康复。', highlight: 'recover', chapterId: 10 },
+  { id: 10020, sentence: 'Everyone hoped Henry would get better soon.', translation: '大家都希望亨利快点好起来。', highlight: 'hope', chapterId: 10 }
+]
+const sent_ch11 = [
+  { id: 11011, sentence: 'The children moved to a new home.', translation: '孩子们搬到了一个新家。', highlight: 'home', chapterId: 11 },
+  { id: 11012, sentence: 'The new house had a big room for everyone.', translation: '新房子有一个大家的大房间。', highlight: 'room', chapterId: 11 },
+  { id: 11013, sentence: 'They painted the door a bright color.', translation: '他们把门漆成了亮色。', highlight: 'door', chapterId: 11 },
+  { id: 11014, sentence: 'Violet looked out the window at the garden.', translation: '维奥莱特透过窗户看向花园。', highlight: 'window', chapterId: 11 },
+  { id: 11015, sentence: 'The house had old furniture everywhere.', translation: '房子里到处是旧家具。', highlight: 'furniture', chapterId: 11 },
+  { id: 11016, sentence: 'They had to leave the boxcar behind.', translation: '他们不得不留下棚车。', highlight: 'leave', chapterId: 11 },
+  { id: 11017, sentence: 'They would live in the new house now.', translation: '他们现在要住在新房子里了。', highlight: 'live', chapterId: 11 },
+  { id: 11018, sentence: 'The children were happy but a little sad.', translation: '孩子们既开心又有点难过。', highlight: 'sad', chapterId: 11 },
+  { id: 11019, sentence: 'They decided to stay together no matter what.', translation: '他们决定无论如何都要在一起。', highlight: 'stay', chapterId: 11 },
+  { id: 11020, sentence: 'The new home began to feel like it belonged to them.', translation: '新家开始让他们有归属感了。', highlight: 'belong', chapterId: 11 }
+]
+const sent_ch12 = [
+  { id: 12011, sentence: 'The rain fell hard all day long.', translation: '雨下了一整天。', highlight: 'rain', chapterId: 12 },
+  { id: 12012, sentence: 'The children got wet walking outside.', translation: '孩子们在外面走时淋湿了。', highlight: 'wet', chapterId: 12 },
+  { id: 12013, sentence: 'They stayed indoor because of the storm.', translation: '因为暴风雨他们待在室内。', highlight: 'indoor', chapterId: 12 },
+  { id: 12014, sentence: 'Benny felt bored sitting in the house.', translation: '本尼坐在屋里觉得无聊。', highlight: 'bored', chapterId: 12 },
+  { id: 12015, sentence: 'Violet loved to draw pictures on rainy days.', translation: '维奥莱特喜欢在雨天画画。', highlight: 'draw', chapterId: 12 },
+  { id: 12016, sentence: 'Henry liked to read a good book.', translation: '亨利喜欢读一本好书。', highlight: 'read', chapterId: 12 },
+  { id: 12017, sentence: 'They put together a big puzzle.', translation: '他们一起拼了一个大拼图。', highlight: 'puzzle', chapterId: 12 },
+  { id: 12018, sentence: 'Jessie told them a funny story.', translation: '杰西给他们讲了一个有趣的故事。', highlight: 'story', chapterId: 12 },
+  { id: 12019, sentence: 'The thunder and lightning scared Benny.', translation: '打雷和闪电吓到了本尼。', highlight: 'thunder', chapterId: 12 },
+  { id: 12020, sentence: 'They waited for the clothes to get dry.', translation: '他们等着衣服变干。', highlight: 'dry', chapterId: 12 }
+]
+const sent_ch13 = [
+  { id: 13011, sentence: 'The children found an old treasure box.', translation: '孩子们发现了一个旧宝箱。', highlight: 'treasure', chapterId: 13 },
+  { id: 13012, sentence: 'They had to dig a deep hole in the ground.', translation: '他们得在地上挖一个深坑。', highlight: 'dig', chapterId: 13 },
+  { id: 13013, sentence: 'The box was full of old gold coins.', translation: '箱子里装满了旧金币。', highlight: 'gold', chapterId: 13 },
+  { id: 13014, sentence: 'Each coin was worth a lot of money.', translation: '每枚硬币都值很多钱。', highlight: 'coin', chapterId: 13 },
+  { id: 13015, sentence: 'They found the box hidden under a rock.', translation: '他们发现箱子藏在一块岩石下。', highlight: 'hide', chapterId: 13 },
+  { id: 13016, sentence: 'It was their secret to keep.', translation: '这是他们要保守的秘密。', highlight: 'secret', chapterId: 13 },
+  { id: 13017, sentence: 'The old box had a rusty lock on it.', translation: '旧箱子上有一把生锈的锁。', highlight: 'lock', chapterId: 13 },
+  { id: 13018, sentence: 'Henry used a key to open the box.', translation: '亨利用钥匙打开了箱子。', highlight: 'key', chapterId: 13 },
+  { id: 13019, sentence: 'They could not believe what they did find.', translation: '他们不敢相信自己找到的东西。', highlight: 'find', chapterId: 13 },
+  { id: 13020, sentence: 'It was a wonderful surprise for everyone.', translation: '这对每个人来说都是个美妙的惊喜。', highlight: 'surprise', chapterId: 13 }
+]
+const sent_ch14 = [
+  { id: 14011, sentence: 'The children planned a surprise party.', translation: '孩子们策划了一场惊喜派对。', highlight: 'surprise', chapterId: 14 },
+  { id: 14012, sentence: 'They wrapped a gift with colorful paper.', translation: '他们用彩纸包了一份礼物。', highlight: 'gift', chapterId: 14 },
+  { id: 14013, sentence: 'Jessie baked a big birthday cake.', translation: '杰西烤了一个大生日蛋糕。', highlight: 'cake', chapterId: 14 },
+  { id: 14014, sentence: 'They put candles on the cake.', translation: '他们在蛋糕上放了蜡烛。', highlight: 'candle', chapterId: 14 },
+  { id: 14015, sentence: 'Everyone began to sing a happy song.', translation: '大家开始唱快乐的歌。', highlight: 'sing', chapterId: 14 },
+  { id: 14016, sentence: 'They wanted to celebrate together.', translation: '他们想一起庆祝。', highlight: 'celebrate', chapterId: 14 },
+  { id: 14017, sentence: 'The children laughed and smiled all day.', translation: '孩子们整天又笑又微笑。', highlight: 'laugh', chapterId: 14 },
+  { id: 14018, sentence: 'They tied a ribbon around the gift.', translation: '他们在礼物上系了一条丝带。', highlight: 'ribbon', chapterId: 14 },
+  { id: 14019, sentence: 'Benny made a card for the birthday.', translation: '本尼为生日做了一张贺卡。', highlight: 'card', chapterId: 14 },
+  { id: 14020, sentence: 'They told Benny to blow out the candles.', translation: '他们让本尼吹灭蜡烛。', highlight: 'blow', chapterId: 14 }
+]
+const sent_ch15 = [
+  { id: 15011, sentence: 'The children wrote a letter to their grandfather.', translation: '孩子们给爷爷写了一封信。', highlight: 'letter', chapterId: 15 },
+  { id: 15012, sentence: 'Violet used a pen to write on the paper.', translation: '维奥莱特用钢笔在纸上写字。', highlight: 'paper', chapterId: 15 },
+  { id: 15013, sentence: 'They put the letter in an envelope.', translation: '他们把信放进了信封。', highlight: 'envelope', chapterId: 15 },
+  { id: 15014, sentence: 'They put a stamp on the envelope to send it.', translation: '他们在信封上贴了邮票寄出去。', highlight: 'send', chapterId: 15 },
+  { id: 15015, sentence: 'The mail would take a few days to arrive.', translation: '邮件需要几天才能到达。', highlight: 'mail', chapterId: 15 },
+  { id: 15016, sentence: 'They wrote every word very carefully.', translation: '他们非常小心地写下每个词。', highlight: 'word', chapterId: 15 },
+  { id: 15017, sentence: 'The message was full of love.', translation: '消息里充满了爱。', highlight: 'message', chapterId: 15 },
+  { id: 15018, sentence: 'They sent news about their family.', translation: '他们寄出了关于家人的消息。', highlight: 'news', chapterId: 15 },
+  { id: 15019, sentence: 'The grandfather lived far away.', translation: '爷爷住得很远。', highlight: 'far', chapterId: 15 },
+  { id: 15020, sentence: 'They hoped he would reply soon.', translation: '他们希望他能尽快回复。', highlight: 'reply', chapterId: 15 }
+]
+const sent_ch16 = [
+  { id: 16011, sentence: 'A visitor came to knock on the door.', translation: '一位访客来敲门了。', highlight: 'visitor', chapterId: 16 },
+  { id: 16012, sentence: 'They heard a knock and opened the door.', translation: '他们听到敲门声打开了门。', highlight: 'knock', chapterId: 16 },
+  { id: 16013, sentence: 'It was an old man they did not know.', translation: '是一个他们不认识的老人。', highlight: 'stranger', chapterId: 16 },
+  { id: 16014, sentence: 'The children were nervous at first.', translation: '孩子们一开始很紧张。', highlight: 'nervous', chapterId: 16 },
+  { id: 16015, sentence: 'The old man smiled and said welcome.', translation: '老人微笑着说了声欢迎。', highlight: 'welcome', chapterId: 16 },
+  { id: 16016, sentence: 'They sat down to talk together.', translation: '他们坐下来一起交谈。', highlight: 'talk', chapterId: 16 },
+  { id: 16017, sentence: 'The man asked them many questions.', translation: '那人问了很多问题。', highlight: 'ask', chapterId: 16 },
+  { id: 16018, sentence: 'The children did not know how to answer.', translation: '孩子们不知道怎么回答。', highlight: 'answer', chapterId: 16 },
+  { id: 16019, sentence: 'The kind old man gave them a warm smile.', translation: '慈祥的老人给了他们一个温暖的微笑。', highlight: 'kind', chapterId: 16 },
+  { id: 16020, sentence: 'They began to trust the old man.', translation: '他们开始信任这个老人了。', highlight: 'trust', chapterId: 16 }
+]
+const sent_ch17 = [
+  { id: 17011, sentence: 'The visitor was their grandfather.', translation: '访客就是他们的爷爷。', highlight: 'grandfather', chapterId: 17 },
+  { id: 17012, sentence: 'He came to take his family home.', translation: '他来带他的家人回家。', highlight: 'family', chapterId: 17 },
+  { id: 17013, sentence: 'The grandfather hugged each child with love.', translation: '爷爷充满爱地拥抱了每个孩子。', highlight: 'love', chapterId: 17 },
+  { id: 17014, sentence: 'They cried happy tears together.', translation: '他们一起流下了幸福的眼泪。', highlight: 'tear', chapterId: 17 },
+  { id: 17015, sentence: 'The grandfather gave them a big hug.', translation: '爷爷给了他们一个大大的拥抱。', highlight: 'hug', chapterId: 17 },
+  { id: 17016, sentence: 'Everyone smiled and felt happy.', translation: '每个人都微笑着感到幸福。', highlight: 'smile', chapterId: 17 },
+  { id: 17017, sentence: 'The kind man wanted them to live together.', translation: '这位慈祥的人想让他们住在一起。', highlight: 'kind', chapterId: 17 },
+  { id: 17018, sentence: 'They would stay together forever.', translation: '他们将永远在一起。', highlight: 'forever', chapterId: 17 },
+  { id: 17019, sentence: 'The children felt safe and warm.', translation: '孩子们感到安全和温暖。', highlight: 'safe', chapterId: 17 },
+  { id: 17020, sentence: 'The grandfather made a promise to keep them safe.', translation: '爷爷承诺会保护他们的安全。', highlight: 'promise', chapterId: 17 }
+]
+
+const sentencePatterns = [].concat(sent_ch1,sent_ch2,sent_ch3,sent_ch4,sent_ch5,sent_ch6,sent_ch7,sent_ch8,sent_ch9,sent_ch10,sent_ch11,sent_ch12,sent_ch13,sent_ch14,sent_ch15,sent_ch16,sent_ch17)
+
+// 17章英文正文数据
+
+const chapterTexts = [
+  {
+    chapterId: 1,
+    title: 'Chapter 1: The Boxcar',
+    paragraphs: [
+      "One warm day, four children stood near a bakery in the town. They were Henry, Jessie, Violet, and little Benny. They were very hungry and tired. They did not want to go back to their grandfather's house. So they decided to run away and find a new home.",
+      "Henry was the oldest boy. He was strong and brave. Jessie was always kind and helpful. Violet was shy and quiet, but she loved to draw. Benny was the youngest, only five years old. He loved to play and laugh.",
+      "Henry led the way into the woods. The trees were tall and green. Soon they heard the sound of water. A little brook ran through the hollow between the trees. Benny was happy to see the brook and wanted to drink from it.",
+      "Then Violet found something wonderful. It was an old boxcar! It stood in a hollow among the trees. The children looked inside. There was soft hay on the floor. 'This will be our home!' said Jessie. They rolled a big log to make a step into the boxcar.",
+      "The children worked hard to make the boxcar nice. Jessie swept the floor. Violet put soft hay in the corners to make beds. Henry carried a log to make a table. Benny found a pail and filled it with water from the brook.",
+      "Henry went to the bakery to buy bread and milk. The baker was kind and gave them some dough too. The children sat on a log and ate the bread and drank the milk. The dog slept on the soft hay. They were not hungry anymore. They had found a wonderful home in the woods."
+    ]
+  },
+  {
+    chapterId: 2,
+    title: 'Chapter 2: The Garden',
+    paragraphs: [
+      "The next morning, the children decided to make a garden near the boxcar. Henry said, 'We need to grow our own food.' Jessie was happy. 'We can plant carrots and potatoes and tomatoes!' she said. Little Benny wanted to help too.",
+      "Henry found an old hoe and began hoeing the dirt. The dirt was dark and brown. Violet put tiny seeds in the dirt. Each seed would grow into a plant. She planted carrot seeds, potato seeds, and tomato seeds in different rows.",
+      "Benny found an old wheelbarrow and began to carry dirt. The wheelbarrow was heavy, but Benny was strong. Jessie smiled and said, 'Good job, Benny!' Every morning, Violet went to water the plants. She gave them water from the brook.",
+      "The vegetables began to grow in the warm spring sun. First, tiny green leaves came up from the dirt. Then the plants grew taller and taller each day. Henry was hoeing the garden all day. He wanted the dirt to be soft so the vegetables could grow well.",
+      "One day, Jessie pulled up a big carrot from the dirt. 'Look! Our first carrot!' Benny was so happy. Henry helped him dig and they found three big potatoes. Violet found a red tomato on a plant. They were proud of their garden.",
+      "At the corner of the garden, there was a cherry tree. In the spring, it had beautiful white flowers. The children loved to sit under the cherry tree after working. They ate their bread and drank their milk in the shade. They were proud of their hard work."
+    ]
+  },
+  {
+    chapterId: 3,
+    title: 'Chapter 3: The Stream',
+    paragraphs: [
+      "One hot day, the children found a cool stream in the woods. The water was clean and clear. Benny wanted to swim. 'Is the water deep?' he asked. Henry said, 'Let me check first.' The water was not deep. It came up to his knees.",
+      "The children put big rocks in a circle in the stream. The rocks made a little pool. The pool was deeper than the stream. The water in the pool was cold and clean. The children could swim and play in the pool all day long.",
+      "Violet sat on a rock by the pool. She put her feet in the cold water. 'It feels nice!' she said. Henry and Benny swam in the pool. Jessie played with the dog on the bank. The stream was a wonderful place to spend a hot summer day.",
+      "Henry wanted to catch fish for dinner. He made a fishing pole from a long stick. He tied a hook to a line and put the line on the pole. Then he sat on a rock and waited. After a long time, he felt a pull. 'I have a fish!' A silver fish was on the hook!",
+      "They put the fish in a net so it could not swim away. Henry caught two more fish that afternoon. After fishing, Henry made a little boat from a log. The boat was small but it could float on the water. Benny pushed it and watched it float.",
+      "'Will it sink?' asked Benny. 'No,' said Henry. 'Wood does not sink. It will float.' The children loved the stream. They swam in the pool, they caught fish with the pole, and they played with the boat. The stream had given them food and fun."
+    ]
+  },
+  {
+    chapterId: 4,
+    title: 'Chapter 4: Henry Goes Exploring',
+    paragraphs: [
+      "One morning, Henry decided to explore the forest around the boxcar. He wanted to discover new places and find out what was around them. 'I will be safe,' he told Jessie. 'I will mark the path so I can find my way back.'",
+      "Henry found a narrow path that went up a hill. He began to climb the hill. The trees were thick, but Henry was brave and kept going. From the top of the hill, the view was wonderful. He could see the whole forest and the little brook below.",
+      "Henry made a map on a piece of bark. He used a stick to mark the safe paths and the important places. He found a small cave in the side of the hill, but he did not go inside. He wanted to be safe and return to the boxcar before dark.",
+      "As Henry walked through the forest, he saw many wonderful things. He saw birds and rabbits and a family of deer. He discovered a field full of wild flowers. He picked some to take back to Violet. She would love to draw them.",
+      "Henry explored for a long time, but he always knew the way back. He followed his map and his marks on the trees. When he returned to the boxcar, the other children were happy to see him. 'What did you discover?' asked Benny.",
+      "Henry showed them the map and told them about the hill and the field. 'The forest is full of wonderful things,' he said. 'But we must always be careful and stay safe.' The children listened and promised to explore together next time."
+    ]
+  },
+  {
+    chapterId: 5,
+    title: 'Chapter 5: The Dog',
+    paragraphs: [
+      "One night, the children heard a noise outside the boxcar. Benny was a little scared. Henry opened the door and looked outside. There, in the moonlight, stood a dog. It was thin and hungry, and it looked lost.",
+      "The dog began to bark, but it was not angry. It was just scared. Benny was not afraid anymore. He went outside and let the dog lick his hand. The dog wagged its tail and looked at Benny with big brown eyes. 'Can we keep him?' asked Benny.",
+      "The children decided to take care of the dog. They gave him bread and water. The dog ate quickly and then lay down on the soft hay. Jessie said, 'We should give him a name.' Henry said, 'Let us call him Watch, because he will keep watch over us.'",
+      "The next morning, Watch was happy and full of energy. He followed the children everywhere they went. When Benny went to the brook, Watch came along. When Violet worked in the garden, Watch lay nearby and watched her.",
+      "Watch was a wild dog, but he became very gentle with the children. He was loyal and kind. When strangers came near the boxcar, Watch would bark to warn the children. They did not worry anymore with Watch around.",
+      "The children loved Watch very much. He was their friend and their guard. Benny said, 'Watch is the best dog in the world!' Everyone agreed. The dog had found a home, and the children had found a new friend. They were a family now."
+    ]
+  },
+  {
+    chapterId: 6,
+    title: 'Chapter 6: A Big Dinner',
+    paragraphs: [
+      "One evening, the children decided to cook a big dinner together. Henry had caught some fish from the stream. Violet had picked fresh vegetables from the garden. Jessie said, 'Let us make a wonderful dinner tonight!'",
+      "Jessie made a hot soup in a big pot. She put the fish and the vegetables in the pot. Henry made a fire to cook the stew. The stew smelled delicious as it cooked over the fire. Benny watched and waited. He was very hungry.",
+      "Violet added some salt to the soup to make it taste better. She stirred the pot with a big wooden spoon. 'It is ready!' said Jessie. Everyone got a bowl of hot stew. The meat was soft and the vegetables were sweet. It was the best dinner they had ever had.",
+      "They sat around the table that Henry had made from a log. They ate and laughed and talked. The food tasted better when they shared it together. Watch got some fish too, and he ate happily under the table.",
+      "After dinner, everyone felt full and happy. Benny said, 'That was the best dinner ever!' Jessie smiled. 'We grew the vegetables and caught the fish ourselves,' she said. 'That is why it tastes so good.'",
+      "The children cleaned up after dinner. Jessie washed the bowls and the spoon. Henry put out the fire. Violet swept the floor. Then they sat outside and watched the stars. They were proud of what they had made together."
+    ]
+  },
+  {
+    chapterId: 7,
+    title: 'Chapter 7: A Queer Noise',
+    paragraphs: [
+      "One dark night, the children heard a queer noise outside the boxcar. It was a strange sound, like something moving in the woods. Benny was afraid of the dark. He held Jessie's hand tightly. 'What was that?' he whispered.",
+      "They sat inside the boxcar and listened to the sound. The wind was blowing hard outside. Branches hit the roof of the boxcar. The noise came again, louder this time. Henry said, 'Do not be scared. Let me go check.'",
+      "Henry was brave. He opened the door and looked outside. It was very dark. The wind blew the trees back and forth. Something was moving near the brook. Henry could see two eyes shining in the dark. He felt a little scared but he stood his ground.",
+      "Suddenly, Watch began to bark. The eyes in the dark moved away. It was just a strange animal, maybe a raccoon or a deer. Henry went back inside. 'It is nothing to worry about,' he said. 'Just an animal in the woods.'",
+      "The children stayed inside and waited quietly. The storm passed and the wind stopped. Soon everything became quiet again. The brook sang its gentle song. The moon came out from behind the clouds and lit up the woods.",
+      "Benny was not scared anymore. He said, 'I am glad Watch is here.' Everyone agreed. Watch lay down by the door and kept watch. The children went back to sleep. They were safe in their boxcar, and tomorrow would be a new day."
+    ]
+  },
+  {
+    chapterId: 8,
+    title: 'Chapter 8: Going to the Fair',
+    paragraphs: [
+      "One morning, Henry heard about a fair in the town. 'Let us go to the fair!' he said. The children were very excited. They had never been to a fair before. They walked all the way to the town. It was a long walk, but they were happy.",
+      "The town was full of people and color. There were big tents with colorful flags everywhere. A big crowd gathered around the games and the shows. People came to sell and buy many things. There were food stalls and toy stalls and games to play.",
+      "The children did not have much money to spend. But they could look at everything and have fun. Benny saw a big horse and got to ride it. He was so happy! Violet saw some beautiful paintings. Henry tried some games and won a small prize.",
+      "There was a race at the fair. Henry decided to enter the race. 'You can do it, Henry!' shouted Jessie. Benny cheered too. The crowd was excited. Everyone wanted to see who would win the race.",
+      "After the race, the children walked around the fair. They saw people selling cakes and toys. They saw a man with a funny hat who made everyone laugh. They saw horses and cows and chickens. It was a day full of fun and games.",
+      "When the sun went down, the children walked home. They were tired but very happy. 'That was the best day ever!' said Benny. They walked back to the boxcar in the moonlight. The fair had been wonderful, and they had memories to last forever."
+    ]
+  },
+  {
+    chapterId: 9,
+    title: 'Chapter 9: The Race',
+    paragraphs: [
+      "At the fair, Henry entered a running race. The other boys were big and strong. Henry was strong too, but he was not as big as some of them. 'Do your best, Henry!' shouted Jessie. Benny cheered loudly for his brother.",
+      "The race was across an open field. The crowd gathered to watch. Henry lined up with the other boys. His heart was beating fast. He took a deep breath and got ready to run. When the signal came, he ran as fast as he could.",
+      "Henry was very fast. He ran hard across the field. The crowd began to cheer for him. Sweat poured down his face. He was out of breath, but he did not stop. He could see the finish line ahead. He ran faster and faster.",
+      "The other boys were strong, but Henry was faster. He was the first to reach the finish line! The crowd cheered and clapped. Henry had won the race! Jessie and Violet and Benny ran to him and gave him a big hug.",
+      "Henry won a silver medal for the race. He held it in his hand and smiled. 'I did it!' he said. The children were so proud of Henry. He had worked hard and done his best. It was a wonderful moment for all of them.",
+      "On the way home, Benny said, 'Henry, you are the fastest boy in the world!' Henry laughed. 'Not the whole world,' he said. 'But I did my best.' The children walked home happy. Henry's medal shone in the sun. It was a day they would never forget."
+    ]
+  },
+  {
+    chapterId: 10,
+    title: 'Chapter 10: The Hospital',
+    paragraphs: [
+      "After the race, Henry hurt his leg. It was very painful. The doctor at the fair said Henry needed to go to the hospital. The children were very worried. 'Will Henry be okay?' asked Benny with tears in his eyes.",
+      "At the hospital, the doctor looked at Henry's leg. 'He needs to rest,' the doctor said. 'His leg is hurt but it will get better.' A kind nurse put a bandage on Henry's leg. She gave him some medicine to help with the pain.",
+      "Henry had to stay in bed all day. He did not like it, but he knew he needed to recover. The children came to visit Henry every day. They brought him food and told him stories. Jessie said, 'We will take care of you, Henry.'",
+      "Violet drew pictures for Henry to look at. Benny told him funny jokes to make him laugh. Jessie brought fresh bread and milk from the boxcar. Henry was happy to see them every day. He hoped his leg would get better soon.",
+      "The doctor came every day to check on Henry. 'You are getting better,' he said. 'You will be able to walk soon.' Henry was happy to hear that. He wanted to go back to the boxcar and be with his family.",
+      "After many days, Henry's leg was better. The doctor said he could go home. The children were so happy! They all walked back to the boxcar together. Henry was glad to be home. He promised to be more careful from now on."
+    ]
+  },
+  {
+    chapterId: 11,
+    title: 'Chapter 11: A New Home',
+    paragraphs: [
+      "As the weather got colder, the children knew they could not stay in the boxcar forever. They needed a real home with walls and a roof. Henry said, 'We need to find a new home before winter comes.' Everyone agreed.",
+      "They found an old house near the woods. It had a big room for everyone. The door was old but it worked. The windows were small but they let in light. There was old furniture inside, a table and some chairs and a bed.",
+      "The children cleaned the house from top to bottom. Jessie swept the floor. Violet washed the windows until they shone. Henry fixed the door so it would close properly. Benny helped carry things inside. The new house began to feel like home.",
+      "They had to leave the boxcar behind. It was a sad moment. The boxcar had been their first home. 'I will miss it,' said Violet. 'Me too,' said Benny. But they knew they had to move on. They would live in the new house now.",
+      "The children were happy but also a little sad. The new home was warm and safe. They had beds to sleep in and a table to eat at. But they would always remember the boxcar and the wonderful days in the woods.",
+      "They decided to stay together no matter what. 'We are a family,' said Jessie. 'And families stay together.' The new home began to feel like it belonged to them. They were safe and warm, and they had each other. That was all they needed."
+    ]
+  },
+  {
+    chapterId: 12,
+    title: 'Chapter 12: Rainy Days',
+    paragraphs: [
+      "The rain fell hard all day long. The children had to stay indoor because of the storm. They could hear the thunder and see the lightning outside. Benny was scared. 'It is okay,' said Jessie. 'We are safe inside.'",
+      "The children got wet when they went outside to get water. They did not have an umbrella. They ran back inside and dried off near the fire. 'I hate the rain,' said Benny. He felt bored sitting in the house all day.",
+      "Violet loved to draw pictures on rainy days. She took out her paper and pens and drew the rain outside the window. Henry liked to read a good book. He found an old book in the house and read it by the fire.",
+      "Jessie told them a funny story to make everyone laugh. They put together a big puzzle that Henry had found at the fair. It was hard, but they worked on it together. The hours passed quickly when they had things to do.",
+      "The storm was loud. The thunder shook the house. The lightning lit up the sky. But the children were safe inside. Watch lay by the door and kept them company. They waited for the clothes on the line to get dry.",
+      "After three days, the rain stopped. The sun came out and the sky was blue. The children ran outside and breathed the fresh air. 'Finally!' said Benny. The rainy days were over. They were happy to be outside again."
+    ]
+  },
+  {
+    chapterId: 13,
+    title: 'Chapter 13: The Treasure',
+    paragraphs: [
+      "One day, while Henry was digging in the garden, he hit something hard. 'What is this?' he said. He dug deeper and found an old box. It was a treasure box! The children gathered around to see what was inside.",
+      "The box was hidden under a big rock. It was very old. There was a rusty lock on it. Henry found a key in the dirt near the box. He put the key in the lock and turned it. The box opened with a creak. Everyone held their breath.",
+      "Inside the box, there were old gold coins! Each coin was shiny and heavy. There were also some old jewelry and a letter. The letter said the treasure belonged to the family who lived in the house long ago. 'It is ours now!' said Benny.",
+      "The children could not believe what they did find. It was a wonderful surprise for everyone. They counted the coins. There were fifty gold coins! 'We can use this to buy food and clothes,' said Jessie. 'And maybe a present for Benny's birthday.'",
+      "The children decided to keep the treasure a secret. They did not want anyone to know about the gold coins. They hid the box under Henry's bed. 'We will only use it when we really need it,' said Henry. Everyone agreed.",
+      "The treasure made the children feel safe. They had money for food and clothes. They did not have to worry anymore. Violet said, 'It is like a gift from the old family.' The children smiled. They were lucky and they knew it."
+    ]
+  },
+  {
+    chapterId: 14,
+    title: 'Chapter 14: The Surprise',
+    paragraphs: [
+      "Benny's birthday was coming soon. The children wanted to plan a surprise party for him. 'Let us celebrate together!' said Jessie. They wrapped a gift with colorful paper and tied a ribbon around it. They worked in secret so Benny would not know.",
+      "Jessie baked a big birthday cake. She put candles on the cake. Violet made a birthday card for Benny. She drew a picture of the boxcar on it. Henry found a small toy at the market and wrapped it as a gift.",
+      "On the morning of Benny's birthday, they woke up early. 'Happy birthday, Benny!' everyone shouted. Benny was so surprised! He saw the cake and the candles and the gift. He began to laugh and smile. He was so happy.",
+      "Everyone began to sing a happy song. 'Blow out the candles, Benny!' said Jessie. Benny closed his eyes and made a wish. Then he blew out all the candles in one breath. The children clapped and cheered. 'What did you wish for?' asked Violet.",
+      "Benny opened the gift. It was a small wooden horse! He loved it. 'Thank you!' he said. 'This is the best birthday ever!' They ate the cake and played games all day. They laughed and smiled and had a wonderful time together.",
+      "In the evening, they sat outside and watched the sunset. Benny held his new toy horse. 'I am so lucky,' he said. 'I have the best family in the world.' Jessie hugged him. 'We are lucky to have you too, Benny.' It was a day full of love and joy."
+    ]
+  },
+  {
+    chapterId: 15,
+    title: 'Chapter 15: The Letter',
+    paragraphs: [
+      "One day, the children decided to write a letter to their grandfather. They had not seen him for a long time. 'Maybe he misses us,' said Jessie. 'Maybe he is not as mean as we thought.' Henry agreed. They sat down to write the letter together.",
+      "Violet used a pen to write on the paper. She had beautiful handwriting. They wrote about their life in the woods and the boxcar. They wrote about the garden and the stream and Watch. They wrote every word very carefully.",
+      "The message was full of love. 'Dear Grandfather, we are safe and happy. We miss you. We hope you are well. Love, Henry, Jessie, Violet, and Benny.' They sent news about their family and how they were doing. The grandfather lived far away, but they wanted him to know they were okay.",
+      "They put the letter in an envelope. They put a stamp on the envelope to send it. 'The mail will take a few days to arrive,' said Henry. They walked to the town and put the letter in the mailbox. They hoped he would reply soon.",
+      "Every day, the children checked the mailbox. They waited and waited. 'Do you think he will write back?' asked Benny. 'I do not know,' said Jessie. 'But at least he knows we are safe.' They tried to be patient, but it was hard.",
+      "Finally, one day, a letter came. It was from their grandfather! The children gathered around to read it. The letter said he was glad they were safe. He said he wanted to see them. He said he was sorry. The children looked at each other and smiled."
+    ]
+  },
+  {
+    chapterId: 16,
+    title: 'Chapter 16: The Visitor',
+    paragraphs: [
+      "A few days after they sent the letter, a visitor came to the house. They heard a knock on the door. Henry opened the door. There stood an old man they did not know. He was a stranger. The children were nervous at first.",
+      "The old man had white hair and kind eyes. He wore a warm coat and carried a walking stick. He smiled and said, 'Welcome. Are you Henry, Jessie, Violet, and Benny?' The children looked at each other. How did he know their names?",
+      "The old man said, 'May I come in? I would like to talk to you.' The children were not sure. But the old man looked kind. They let him in and they sat down to talk together. Watch came over and sniffed the man's hand. The man patted Watch gently.",
+      "The man asked them many questions. 'How long have you lived here? What do you eat? Are you safe?' The children did not know how to answer at first. But the old man was so kind and warm that they began to tell him everything.",
+      "They told him about the boxcar and the garden and the stream. They told him about Watch and the treasure. The kind old man listened to every word. He smiled and nodded. He did not seem like a stranger anymore.",
+      "The children began to trust the old man. He was gentle and caring. He brought them food and warm clothes. He asked about their grandfather. 'Do you want to see him?' he asked. The children looked at each other. Was this man here to take them to their grandfather?"
+    ]
+  },
+  {
+    chapterId: 17,
+    title: 'Chapter 17: Grandfather',
+    paragraphs: [
+      "The old man looked at the children and smiled. 'I am your grandfather,' he said. The children could not believe it! The visitor was their grandfather! He had come to find them. He had read their letter and come right away.",
+      "The grandfather hugged each child with love. 'I am so sorry,' he said. 'I was not kind before. But I have changed. I want you to come home with me.' Tears fell from everyone's eyes. They were happy tears. The children cried and hugged their grandfather.",
+      "'I was wrong to be angry,' the grandfather said. 'You are my family, and I love you.' He gave them a big hug. Everyone smiled and felt happy. The kind man wanted them to live together. 'I have a big house and a garden,' he said. 'There is room for everyone.'",
+      "The children were so happy. They had found their grandfather, and he was kind and loving. 'We will stay together forever,' said Jessie. The grandfather promised to take care of them. 'You will be safe and warm,' he said. 'I promise.'",
+      "The children packed their things. They said goodbye to the boxcar and the garden and the stream. They said goodbye to the house. Watch would come with them. The grandfather had a big car waiting. They all got in and drove away.",
+      "When they arrived at the grandfather's house, it was big and beautiful. There was a garden with flowers and a pond with fish. The children had their own rooms. They were home. They were together. They were safe. And they were happy forever. The End."
+    ]
+  }
+]
+
+const paraTranslations = {
+  1: [
+    "一个温暖的日子，四个孩子站在镇上的面包店附近。他们是亨利、杰西、维奥莱特和小本尼。他们又饿又累，不想回爷爷家，于是决定离家出走，找个新家。",
+    "亨利是最大的男孩，他强壮又勇敢。杰西总是善良又乐于助人。维奥莱特害羞安静，但她喜欢画画。本尼最小，只有五岁，他爱玩爱笑。",
+    "亨利带头走进了树林。树木高大翠绿。很快他们听到了水声，一条小溪从树丛间的洼地中流过。本尼高兴地看到小溪，想喝里面的水。",
+    "接着维奥莱特发现了一个奇妙的东西——一辆旧棚车！它停在树丛间的洼地里。孩子们往里看了看，地上铺着柔软的干草。「这将是我们的家！」杰西说。他们滚来一根大木头，当作上车的台阶。",
+    "孩子们努力把棚车收拾得舒舒服服。杰西打扫地板，维奥莱特在角落铺上软草当床，亨利搬来一根木头当桌子，本尼找到一个水桶，去小溪打满了水。",
+    "亨利去面包店买了面包和牛奶。面包师很和善，还给了他们一些面团。孩子们坐在木头上吃面包、喝牛奶，小狗在干草上睡着了。他们不再饿了，在树林里找到了一个美好的家。"
+  ],
+  2: [
+    "第二天早上，孩子们决定在棚车旁边开辟一个花园。亨利说：「我们要自己种食物。」杰西很高兴：「我们可以种胡萝卜、土豆和番茄！」小本尼也想帮忙。",
+    "亨利找到一把旧锄头，开始翻土。泥土又黑又褐。维奥莱特把小小的种子放进土里，每颗种子都会长成一棵植物。她把胡萝卜种子、土豆种子和番茄种子分行列种下。",
+    "本尼找到一辆旧手推车，开始运土。手推车很重，但本尼很有力气。杰西笑着说：「干得好，本尼！」每天早上，维奥莱特都会去浇花，用小溪里的水浇灌它们。",
+    "蔬菜在温暖的春日阳光下开始生长。先是小小的绿芽从土里冒出来，然后植物一天天越长越高。亨利整天在花园里锄地，他要把土弄松软，让蔬菜长得更好。",
+    "有一天，杰西从土里拔出一根大胡萝卜。「看！我们的第一根胡萝卜！」本尼高兴极了。亨利帮他一起挖，找到了三个大土豆。维奥莱特在一棵植株上发现了一个红番茄。他们为自己的花园感到自豪。",
+    "花园的角落里有一棵樱桃树。春天时树上开满了美丽的白花。孩子们干完活后喜欢坐在樱桃树下，在树荫里吃面包、喝牛奶，为自己的辛勤劳动感到骄傲。"
+  ],
+  3: [
+    "一个炎热的日子，孩子们在树林里发现了一条清凉的小溪。溪水干净清澈。本尼想游泳，问：「水深吗？」亨利说：「让我先看看。」水不深，只到膝盖。",
+    "孩子们在溪水里围了一圈大石头，石头围出了一个小水池。水池比溪水更深，水又凉又干净。孩子们可以在水池里游泳玩耍一整天。",
+    "维奥莱特坐在水池边的石头上，把脚伸进凉水里。「好舒服！」她说。亨利和本尼在水池里游泳，杰西在岸上和小狗玩耍。小溪是度过炎热夏日的绝佳去处。",
+    "亨利想抓鱼当晚餐。他用一根长棍子做了一根鱼竿，把鱼钩绑在鱼线上，再把鱼线系在竿子上。然后他坐在石头上等待。过了很久，他感觉到一股拉力。「我钓到鱼了！」鱼钩上挂着一条银色的鱼！",
+    "他们把鱼放进网里，防止它游走。那天下午亨利又钓到了两条鱼。钓完鱼后，亨利用一根木头做了只小船。船虽小但能浮在水面上。本尼推了推它，看着它漂走。",
+    "「它会沉吗？」本尼问。「不会，」亨利说，「木头不会沉，它会浮起来。」孩子们爱上了这条小溪。他们在水池里游泳，用鱼竿钓鱼，还玩小船。小溪给了他们食物和快乐。"
+  ],
+  4: [
+    "一天早上，亨利决定去探索棚车周围的森林。他想发现新地方，看看周围有什么。「我会安全的，」他告诉杰西，「我会在路上做记号，这样就能找到回来的路。」",
+    "亨利找到一条上山的窄路，开始爬山。树木茂密，但亨利很勇敢，一直往前走。从山顶望去，风景美极了。他能看到整片森林和下面的小溪。",
+    "亨利在一片树皮上画了一张地图，用树枝标出安全的路径和重要的地点。他在山坡上发现了一个小洞穴，但没有进去。他要注意安全，天黑前赶回棚车。",
+    "亨利在森林里走着，看到了许多奇妙的事物。他看到了鸟儿、兔子和一群鹿，还发现了一片开满野花的田野。他摘了一些花带回去给维奥莱特，她一定会喜欢画这些花。",
+    "亨利探索了很久，但他始终知道回去的路。他跟着地图和树上的记号走。回到棚车时，其他孩子很高兴见到他。「你发现了什么？」本尼问。",
+    "亨利给他们看了地图，讲了那座山和那片田野。「森林里到处是奇妙的东西，」他说，「但我们一定要小心，注意安全。」孩子们听了，答应下次一起去探索。"
+  ],
+  5: [
+    "一天晚上，孩子们听到棚车外面有响声。本尼有点害怕。亨利打开门往外看，月光下站着一只狗。它又瘦又饿，看起来迷了路。",
+    "那只狗叫了几声，但不是在生气，只是害怕。本尼不再害怕了，他走过去让狗舔他的手。狗摇着尾巴，用大大的棕色眼睛看着本尼。「我们能留下它吗？」本尼问。",
+    "孩子们决定收养这只狗。他们给它面包和水，狗很快就吃完了，然后躺在柔软的干草上。杰西说：「我们应该给它起个名字。」亨利说：「叫它望望吧，因为它会帮我们看家。」",
+    "第二天早上，望望精神十足，孩子们走到哪儿它就跟到哪儿。本尼去小溪时它跟着，维奥莱特在花园干活时它就躺在旁边看着。",
+    "望望虽然是只野狗，但对孩子们非常温顺。它忠诚又友善。有陌生人靠近棚车时，望望就会叫起来提醒孩子们。有望望在，他们不再担心了。",
+    "孩子们非常喜欢望望。它是他们的朋友和守护者。本尼说：「望望是世界上最好的狗！」大家都同意。狗找到了家，孩子们找到了新朋友。他们现在是一家人了。"
+  ],
+  6: [
+    "一天傍晚，孩子们决定一起做一顿丰盛的晚餐。亨利从小溪钓了鱼，维奥莱特从花园摘了新鲜蔬菜。杰西说：「今晚我们来做一顿美味的晚餐吧！」",
+    "杰西用一口大锅煮起了热汤，把鱼和蔬菜都放了进去。亨利生了火来炖汤。汤在火上咕嘟咕嘟地冒着香气。本尼在一旁等着，他饿极了。",
+    "维奥莱特往汤里加了些盐提味，用一根大木勺搅了搅锅。「好了！」杰西说。每个人都盛了一碗热汤。鱼肉软嫩，蔬菜鲜甜，这是他们吃过的最棒的晚餐。",
+    "他们围坐在亨利用木头做的桌子旁，边吃边笑边聊天。一起分享的食物格外好吃。望望也得到了一些鱼，在桌子底下吃得津津有味。",
+    "晚饭后大家都吃饱了，很开心。本尼说：「这是最棒的晚餐！」杰西笑了：「蔬菜是我们自己种的，鱼是我们自己钓的，所以才会这么好吃。」",
+    "饭后孩子们一起收拾。杰西洗碗和勺子，亨利灭了火，维奥莱特扫地。然后他们坐在外面看星星，为自己一起完成的这一切感到自豪。"
+  ],
+  7: [
+    "一个漆黑的夜晚，孩子们听到棚车外面传来奇怪的声音。那声音很怪，像是什么东西在树林里移动。本尼怕黑，紧紧抓住杰西的手。「那是什么？」他小声问。",
+    "他们坐在棚车里仔细听。外面风刮得很大，树枝打在棚车的车顶上。那声音又响了起来，这次更响了。亨利说：「别怕，我去看看。」",
+    "亨利很勇敢。他打开门往外看，外面很黑。风吹得树来回摇晃。有什么东西在小溪附近移动。亨利看到黑暗中有两只发光的眼睛。他有点害怕，但没有退缩。",
+    "突然，望望叫了起来。黑暗中的眼睛消失了。原来只是一只野生动物，也许是浣熊或鹿。亨利回到车里。「没什么好担心的，」他说，「只是树林里的一只动物。」",
+    "孩子们待在里面安静地等着。暴风雨过去了，风也停了。很快一切又恢复了宁静，小溪唱起了温柔的歌。月亮从云后露出脸来，照亮了树林。",
+    "本尼不再害怕了。他说：「幸好有望望在。」大家都这么觉得。望望躺在门口守着，孩子们重新入睡。他们在棚车里很安全，明天又是新的一天。"
+  ],
+  8: [
+    "一天早上，亨利听说镇上有集市。「我们去赶集吧！」他说。孩子们兴奋极了，他们从来没去过集市。他们一路走到镇上，路虽远，但心里很高兴。",
+    "镇上到处都是人和鲜艳的色彩。一顶顶大帐篷上挂满了彩旗。人群围在游戏和表演旁边。人们来来往往买卖东西，有食品摊、玩具摊，还有各种游戏。",
+    "孩子们没多少钱可以花，但他们可以到处看看，玩得开心。本尼看到一匹大马，还骑了上去，高兴极了！维奥莱特看到了一些美丽的画。亨利玩了几种游戏，还赢了个小奖品。",
+    "集市上有一场赛跑。亨利决定参加。「你能行的，亨利！」杰西喊道。本尼也大声加油。人群很兴奋，大家都想看谁会赢。",
+    "比赛结束后，孩子们在集市里逛了逛。他们看到卖蛋糕和玩具的人，看到一个戴滑稽帽子的人把大家逗得哈哈大笑，还看到了马、牛和鸡。这是充满欢乐的一天。",
+    "太阳落山时，孩子们往家走。他们很累但很快乐。「这是最棒的一天！」本尼说。他们在月光下走回棚车。集市太美妙了，这段回忆会永远留在他们心中。"
+  ],
+  9: [
+    "在集市上，亨利参加了一场跑步比赛。其他男孩又高又壮，亨利也很强壮，但没有他们那么高大。「尽力跑，亨利！」杰西喊道。本尼也为哥哥大声加油。",
+    "比赛在一片空地上进行。人群聚过来观看。亨利和其他男孩站在起跑线上，心跳得很快。他深吸一口气，做好了准备。信号一响，他拼命跑了出去。",
+    "亨利跑得很快，奋力跑过田野。人群开始为他欢呼。汗水顺着脸流下来，他气喘吁吁，但没有停下。他看到终点线就在前方，跑得越来越快。",
+    "其他男孩虽然强壮，但亨利更快。他第一个冲过终点线！人群欢呼鼓掌。亨利赢了比赛！杰西、维奥莱特和本尼跑过去紧紧抱住他。",
+    "亨利赢得了一枚银牌。他握着奖牌笑了。「我做到了！」他说。孩子们为亨利感到骄傲。他努力了，尽了全力。这对大家来说都是美妙的时刻。",
+    "回家的路上，本尼说：「亨利，你是世界上跑得最快的男孩！」亨利笑了：「不是全世界最快，但我尽了最大努力。」孩子们开心地走回家。亨利的奖牌在阳光下闪闪发光，这是他们永远不会忘记的一天。"
+  ],
+  10: [
+    "比赛结束后，亨利伤了腿，疼得厉害。集市的医生说亨利需要去医院。孩子们很担心。「亨利会好吗？」本尼眼里含着泪水问。",
+    "在医院里，医生检查了亨利的腿。「他需要休息，」医生说，「腿受了伤，但会好的。」一位好心的护士给亨利的腿缠上绷带，还给了他一些止痛药。",
+    "亨利不得不整天躺在床上。他不喜欢这样，但知道需要恢复。孩子们每天都来看亨利，给他带食物，给他讲故事。杰西说：「我们会照顾你的，亨利。」",
+    "维奥莱特画了画给亨利看，本尼讲有趣的笑话逗他笑，杰西从棚车带来新鲜的面包和牛奶。亨利每天见到他们都很开心，他希望腿能快点好起来。",
+    "医生每天来检查亨利。「你在好转，」他说，「很快就能走路了。」亨利听了很高兴，他想回棚车和家人在一起。",
+    "过了许多天，亨利的腿好了。医生说他可以回家了。孩子们太高兴了！他们一起走回棚车。亨利很高兴回到家，他答应以后会更加小心。"
+  ],
+  11: [
+    "天气越来越冷，孩子们知道不能永远住在棚车里。他们需要一个有墙有屋顶的真正的家。亨利说：「我们要在冬天来之前找个新家。」大家都同意。",
+    "他们在树林附近找到了一座旧房子。里面有一间大房间，够所有人住。门虽然旧了但还能用，窗户虽小但能透进光。屋里有一些旧家具——一张桌子、几把椅子和一张床。",
+    "孩子们把房子从上到下打扫了一遍。杰西扫地，维奥莱特把窗户擦得发亮，亨利修好了门让它能关紧，本尼帮忙搬东西进去。新房子渐渐有了家的感觉。",
+    "他们不得不留下棚车。这是个伤感的时刻，棚车是他们的第一个家。「我会想念它的，」维奥莱特说。「我也是，」本尼说。但他们知道必须往前走，以后就住在新房子里了。",
+    "孩子们既高兴又有点难过。新家温暖安全，有床可以睡，有桌子可以吃饭。但他们会永远记得棚车和树林里那些美好的日子。",
+    "他们决定不管怎样都要在一起。「我们是一家人，」杰西说，「一家人就要在一起。」新家渐渐让他们觉得是属于自己的了。他们安全、温暖，还有彼此，这就足够了。"
+  ],
+  12: [
+    "雨下了一整天。因为暴风雨，孩子们只能待在屋里。他们能听到雷声，看到外面的闪电。本尼很害怕。「没关系，」杰西说，「我们在屋里很安全。」",
+    "孩子们出门打水时淋湿了。他们没有雨伞，跑回屋里在火堆旁烤干。「我讨厌下雨，」本尼说。他整天坐在屋里觉得无聊。",
+    "维奥莱特喜欢在雨天画画。她拿出纸和笔，画下了窗外的雨景。亨利喜欢读好书，他在屋里找到一本旧书，在火堆旁读了起来。",
+    "杰西讲了一个有趣的故事逗大家笑。他们一起拼亨利在集市上找到的一副大拼图。拼图很难，但他们一起动手，时间过得很快。",
+    "暴风雨很猛烈，雷声震得房子都在抖，闪电照亮了天空。但孩子们在屋里很安全。望望躺在门口陪着他们，他们等着晾衣绳上的衣服干透。",
+    "三天后，雨终于停了。太阳出来了，天空一片蔚蓝。孩子们跑到外面呼吸新鲜空气。「终于好了！」本尼说。雨天结束了，他们很高兴又能到外面去了。"
+  ],
+  13: [
+    "有一天，亨利在花园里挖土时碰到了一个硬东西。「这是什么？」他说。他往下挖了挖，发现了一个旧箱子。是宝藏箱！孩子们围过来看里面有什么。",
+    "箱子藏在一块大石头下面，非常古老，上面有一把生锈的锁。亨利在箱子附近的土里找到了一把钥匙。他把钥匙插进锁里一转，箱子嘎吱一声打开了。大家都屏住了呼吸。",
+    "箱子里装着旧金币！每枚硬币又亮又沉。还有一些旧首饰和一封信。信上说这些宝藏属于很久以前住在这座房子里的那家人。「现在是我们的了！」本尼说。",
+    "孩子们简直不敢相信。这对所有人来说都是一个巨大的惊喜。他们数了数硬币，一共有五十枚金币！「我们可以用这些钱买食物和衣服，」杰西说，「也许还能给本尼买份生日礼物。」",
+    "孩子们决定保守这个秘密。他们不想让任何人知道金币的事。他们把箱子藏在亨利的床底下。「只有在真正需要的时候才用，」亨利说。大家都同意。",
+    "宝藏让孩子们感到安心。他们有钱买食物和衣服了，不用再担心了。维奥莱特说：「这就像是以前那家人送给我们的礼物。」孩子们笑了，他们知道自己很幸运。"
+  ],
+  14: [
+    "本尼的生日快到了。孩子们想给他办一个惊喜派对。「我们一起庆祝吧！」杰西说。他们用彩纸包好礼物，系上丝带。他们偷偷准备，不让本尼知道。",
+    "杰西烤了一个大生日蛋糕，上面插了蜡烛。维奥莱特给本尼做了一张生日贺卡，上面画了棚车的图案。亨利在市场上找到一个小玩具，包好当礼物。",
+    "本尼生日那天早上，大家起得很早。「生日快乐，本尼！」所有人喊道。本尼惊喜极了！他看到蛋糕、蜡烛和礼物，笑得合不拢嘴，开心极了。",
+    "大家一起唱起了生日歌。「吹蜡烛吧，本尼！」杰西说。本尼闭上眼睛许了个愿，然后一口气吹灭了所有蜡烛。孩子们鼓掌欢呼。「你许了什么愿？」维奥莱特问。",
+    "本尼拆开礼物，是一匹小木马！他太喜欢了。「谢谢你们！」他说，「这是最棒的生日！」他们吃蛋糕、玩游戏，笑了一整天，度过了快乐的时光。",
+    "傍晚，他们坐在外面看日落。本尼抱着他的新玩具马。「我真幸运，」他说，「我有世界上最好的家人。」杰西抱住他：「我们也很幸运有你，本尼。」这一天充满了爱和欢乐。"
+  ],
+  15: [
+    "有一天，孩子们决定给爷爷写一封信。他们已经很久没见他了。「也许他想我们了，」杰西说，「也许他不像我们想的那么凶。」亨利同意了。他们坐下来一起写信。",
+    "维奥莱特用笔在纸上写字，她的字写得很好看。他们写了在树林里和棚车里的生活，写了花园、小溪和望望。他们把每个字都写得很认真。",
+    "信里充满了爱。「亲爱的爷爷，我们安全又快乐。我们想念您。希望您一切都好。爱您的亨利、杰西、维奥莱特和本尼。」他们把家人的近况告诉了爷爷。爷爷住得很远，但他们想让他知道自己很好。",
+    "他们把信装进信封，贴上邮票寄出去。「邮件要几天才能到，」亨利说。他们走到镇上，把信投进邮箱，希望爷爷能早日回信。",
+    "每天孩子们都去检查邮箱。他们等啊等。「你觉得他会回信吗？」本尼问。「不知道，」杰西说，「但至少他知道我们很安全。」他们努力耐心等待，但确实很难。",
+    "终于有一天，一封信来了。是爷爷写来的！孩子们围在一起读信。信上说爷爷很高兴他们很安全，说他想见他们，还说他很抱歉。孩子们互相对视，露出了微笑。"
+  ],
+  16: [
+    "他们寄出信几天后，一位访客来到了房子门口。他们听到敲门声，亨利打开门。门外站着一个他们不认识的老人。他是个陌生人，孩子们一开始有些紧张。",
+    "老人白发苍苍，目光慈祥。他穿着暖和的外套，拄着一根手杖。他微笑着说：「你们好，你们是亨利、杰西、维奥莱特和本尼吗？」孩子们互相对视——他怎么知道他们的名字？",
+    "老人说：「我可以进来吗？我想和你们谈谈。」孩子们不太确定，但老人看起来很和善。他们让他进来，坐下来一起聊天。望望走过来闻了闻老人的手，老人轻轻地拍了拍望望。",
+    "老人问了许多问题：「你们在这里住了多久？你们吃什么？你们安全吗？」孩子们一开始不知道怎么回答。但老人那么和蔼温暖，他们开始把一切都告诉了他。",
+    "他们讲了棚车、花园和小溪的故事，讲了望望和宝藏的事。和蔼的老人认真地听着每一个字，微笑着点头。他不再像是个陌生人了。",
+    "孩子们开始信任这位老人。他温和又关心人，给他们带来了食物和暖和的衣服。他问起了他们的爷爷。「你们想见他吗？」他问。孩子们互相对视——这个人是来带他们去见爷爷的吗？"
+  ],
+  17: [
+    "老人看着孩子们微笑着说：「我就是你们的爷爷。」孩子们简直不敢相信！这位访客就是他们的爷爷！他看了他们的信，立刻赶来找到了他们。",
+    "爷爷充满爱意地拥抱了每个孩子。「对不起，」他说，「我以前对你们不好，但我已经改变了。我想让你们跟我回家。」每个人都流下了眼泪，是幸福的泪水。孩子们哭着抱住了爷爷。",
+    "「我不该生气的，」爷爷说，「你们是我的家人，我爱你们。」他紧紧地抱住他们，大家都笑了，心里暖暖的。这位善良的老人想和他们一起生活。「我有一所大房子和一个花园，」他说，「够所有人住。」",
+    "孩子们太高兴了。他们找到了爷爷，而且他既慈祥又充满爱。「我们会永远在一起，」杰西说。爷爷答应照顾他们。「你们会安全又温暖，」他说，「我保证。」",
+    "孩子们收拾好行李，向棚车、花园和小溪告别，也向房子告别。望望会跟他们一起走。爷爷有一辆大汽车在外面等着。他们一起上车，驶向新家。",
+    "到了爷爷家，房子又大又漂亮。花园里开满了花，池塘里有鱼游来游去。孩子们有了自己的房间。他们到家了。他们在一起。他们安全了。从此以后，他们幸福地生活在一起。故事结束。"
+  ]
+}
+
+
+const state = {
+  selectedChapterIds: [],    // 选中章节 id 数组
+  selectedVocab: [],         // 选中的词汇对象数组
+  selectedPatterns: [],      // 选中的句型对象数组
+  favorites: loadStorage('favorites', []),           // 收藏词汇 id 数组
+  maxScores: loadStorage('maxScores', { match: 0, fill: 0, goban: 0 }),
+  lastSelection: loadStorage('lastSelection', { chapterIds: [] }),  // 上次选择的章节
+  wordbook: loadStorage('wordbook', []),              // 生词本（从阅读中收集）
+  speechLang: loadStorage('speechLang', 'en-US')      // 语音引擎语言偏好
+}
+
+// ---------- localStorage 工具 ----------
+function loadStorage(key, defaultValue) {
+  try {
+    const v = localStorage.getItem('boxcar_' + key)
+    return v ? JSON.parse(v) : defaultValue
+  } catch(e) { return defaultValue }
+}
+function saveStorage(key, value) {
+  try { localStorage.setItem('boxcar_' + key, JSON.stringify(value)) } catch(e) {}
+}
+
+/* ================================================================
+   生词本管理（与 favorites 双向同步）
+   ================================================================ */
+
+// 加入生词本
+function addToWordbook(word, phonetic, translation, chapterId, vocabId) {
+  var lower = word.toLowerCase()
+  var existing = state.wordbook.find(function(w) { return w.word === lower })
+  if (existing) { showToast('已在生词本中'); return }
+  state.wordbook.push({
+    word: lower,
+    phonetic: phonetic || '',
+    translation: translation || '',
+    chapterId: chapterId || 0,
+    addedAt: Date.now(),
+    vocabId: vocabId || null
+  })
+  saveStorage('wordbook', state.wordbook)
+  // 同步到 favorites
+  if (vocabId && state.favorites.indexOf(vocabId) === -1) {
+    state.favorites.push(vocabId)
+    saveStorage('favorites', state.favorites)
+  }
+  showToast('已加入生词本 ★')
+}
+
+// 从生词本移除
+function removeFromWordbook(word) {
+  var lower = word.toLowerCase()
+  var idx = state.wordbook.findIndex(function(w) { return w.word === lower })
+  if (idx === -1) return
+  var entry = state.wordbook[idx]
+  state.wordbook.splice(idx, 1)
+  saveStorage('wordbook', state.wordbook)
+  // 同步移除 favorites
+  if (entry.vocabId) {
+    var favIdx = state.favorites.indexOf(entry.vocabId)
+    if (favIdx > -1) {
+      state.favorites.splice(favIdx, 1)
+      saveStorage('favorites', state.favorites)
+    }
+  }
+}
+
+/* ================================================================
+   通用工具函数
+   ================================================================ */
+
+// Fisher–Yates 洗牌
+function shuffle(arr) {
+  const a = arr.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+// 限制词汇数量：超过30个则只取15个
+function limitVocab(vocabList) {
+  if (!vocabList || vocabList.length === 0) return []
+  if (vocabList.length > 15) return shuffle(vocabList).slice(0, 15)
+  return vocabList
+}
+
+// 随机取数组中一个元素
+function randomPick(arr) {
+  if (!arr || arr.length === 0) return null
+  return arr[Math.floor(Math.random() * arr.length)]
+}
+
+// 按 highlight 关键词分割句子，返回 HTML（高亮处理）
+function highlightSentence(sentence, highlight) {
+  if (!highlight) return sentence
+  const parts = sentence.split(highlight)
+  return parts.join('<span class="hl">' + highlight + '</span>')
+}
+
+// 显示 Toast
+function showToast(msg, duration) {
+  duration = duration || 1500
+  const c = document.getElementById('toastContainer')
+  const el = document.createElement('div')
+  el.className = 'toast'
+  el.textContent = msg
+  c.appendChild(el)
+  setTimeout(function() {
+    el.style.animation = 'fadeOut 0.3s ease forwards'
+    setTimeout(function() { el.remove() }, 300)
+  }, duration)
+}
+
+// 显示模态框（通用）
+function showModal(contentHTML) {
+  const c = document.getElementById('modalContainer')
+  c.innerHTML = '<div class="modal-overlay" id="modalOverlay"><div class="modal-box">' + contentHTML + '</div></div>'
+  // 点击遮罩层空白处关闭弹窗（点击内容区域不关闭）
+  var overlay = document.getElementById('modalOverlay')
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeModal()
+    })
+  }
+}
+function closeModal() {
+  document.getElementById('modalContainer').innerHTML = ''
+}
+
+// 显示结果弹窗
+function showResultModal(emoji, title, scoreText, onRestart) {
+  const html =
+    '<div class="result-emoji">' + emoji + '</div>' +
+    '<div class="result-title">' + title + '</div>' +
+    '<div class="result-score">' + scoreText + '</div>' +
+    '<button class="btn btn-primary" id="resultRestart">再玩一局</button>' +
+    '<button class="btn btn-secondary" id="resultHall">返回大厅</button>'
+  showModal(html)
+  document.getElementById('resultRestart').onclick = function() { closeModal(); onRestart() }
+  document.getElementById('resultHall').onclick = function() { closeModal(); showPage('page-hall') }
+}
+
+/* ================================================================
+   页面路由切换
+   ================================================================ */
+function showPage(pageId) {
+  // 隐藏所有页面
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active') })
+  // 显示目标页面
+  document.getElementById(pageId).classList.add('active')
+
+  // Tab 栏高亮
+  document.querySelectorAll('.tabbar-item').forEach(function(t) { t.classList.remove('active') })
+  const tabItem = document.querySelector('.tabbar-item[data-page="' + pageId + '"]')
+  if (tabItem) tabItem.classList.add('active')
+
+  // 控制底部 Tab 栏显示（游戏页面、选择页、阅读正文、生词本、口语练习隐藏 Tab 栏）
+  const noTabbarPages = ['page-game-match', 'page-game-fill', 'page-game-goban', 'page-select', 'page-hall', 'page-reader', 'page-speaking', 'page-wordbook']
+  document.getElementById('tabbar').style.display = noTabbarPages.indexOf(pageId) > -1 ? 'none' : 'flex'
+
+  // 页面初始化回调
+  if (pageId === 'page-home') initHome()
+  else if (pageId === 'page-learn') initLearn()
+  else if (pageId === 'page-select') initSelect()
+  else if (pageId === 'page-hall') initHall()
+  else if (pageId === 'page-profile') initProfile()
+  else if (pageId === 'page-reading') initReading()
+  else if (pageId === 'page-wordbook') initWordbook()
+  else if (pageId === 'page-speaking') initSpeaking()
+
+  window.scrollTo(0, 0)
+}
+
+/* ================================================================
+   首页逻辑
+   ================================================================ */
+function initHome() {
+  // 随机展示一个词汇
+  const v = randomPick(vocabulary)
+  const p = randomPick(sentencePatterns)
+  document.getElementById('todayVocabArea').innerHTML =
+    '<div class="today-vocab-word">' + v.word + '</div>' +
+    '<div class="today-vocab-phonetic">' + v.phonetic + '</div>' +
+    '<div class="today-vocab-trans">' + v.translation + '</div>'
+  document.getElementById('todayPatternArea').innerHTML =
+    '<div class="today-pattern-en">' + highlightSentence(p.sentence, p.highlight) + '</div>' +
+    '<div class="today-pattern-cn">' + p.translation + '</div>'
+}
+
+/* ================================================================
+   学习页逻辑
+   ================================================================ */
+function initLearn() {
+  renderLearnVocab()
+  renderLearnPattern()
+}
+
+function switchLearnTab(tab) {
+  if (tab === 'vocab') {
+    document.getElementById('tab-vocab').classList.add('active')
+    document.getElementById('tab-pattern').classList.remove('active')
+    document.getElementById('learnVocabList').style.display = 'block'
+    document.getElementById('learnPatternList').style.display = 'none'
+  } else {
+    document.getElementById('tab-vocab').classList.remove('active')
+    document.getElementById('tab-pattern').classList.add('active')
+    document.getElementById('learnVocabList').style.display = 'none'
+    document.getElementById('learnPatternList').style.display = 'block'
+  }
+}
+
+function renderLearnVocab() {
+  const list = document.getElementById('learnVocabList')
+  let html = ''
+  vocabulary.forEach(function(v) {
+    const isFav = state.favorites.indexOf(v.id) > -1
+    html +=
+      '<div class="card vocab-card-learn">' +
+        '<div class="vocab-info">' +
+          '<span class="vw">' + v.word + '</span>' +
+          '<span class="vp">' + v.phonetic + '</span>' +
+          '<span class="vt">' + v.translation + '</span>' +
+        '</div>' +
+        '<div class="fav-btn ' + (isFav ? 'fav-active' : '') + '" onclick="toggleFav(' + v.id + ', this)">' +
+          (isFav ? '★' : '☆') +
+        '</div>' +
+      '</div>'
+  })
+  list.innerHTML = html
+}
+
+function renderLearnPattern() {
+  const list = document.getElementById('learnPatternList')
+  let html = ''
+  sentencePatterns.forEach(function(p) {
+    html +=
+      '<div class="card pattern-card-learn">' +
+        '<div class="pe">' + highlightSentence(p.sentence, p.highlight) + '</div>' +
+        '<div class="pc">' + p.translation + '</div>' +
+        '<span class="pattern-tag">重点词：' + p.highlight + '</span>' +
+      '</div>'
+  })
+  list.innerHTML = html
+}
+
+// 切换收藏
+function toggleFav(vocabId, el) {
+  const idx = state.favorites.indexOf(vocabId)
+  if (idx > -1) {
+    state.favorites.splice(idx, 1)
+    el.classList.remove('fav-active')
+    el.textContent = '☆'
+    // 同步移除生词本
+    var vocab = vocabulary.find(function(v) { return v.id === vocabId })
+    if (vocab) {
+      var wbIdx = state.wordbook.findIndex(function(w) { return w.word === vocab.word.toLowerCase() })
+      if (wbIdx > -1) {
+        state.wordbook.splice(wbIdx, 1)
+        saveStorage('wordbook', state.wordbook)
+      }
+    }
+  } else {
+    state.favorites.push(vocabId)
+    el.classList.add('fav-active')
+    el.textContent = '★'
+  }
+  saveStorage('favorites', state.favorites)
+}
+
+/* ================================================================
+   内容选择页逻辑
+   ================================================================ */
+function initSelect() {
+  // 恢复上次选择
+  if (state.selectedChapterIds.length === 0 && state.lastSelection.chapterIds.length > 0) {
+    state.selectedChapterIds = state.lastSelection.chapterIds.slice()
+  }
+  renderChapterGrid()
+  updateSelectStats()
+}
+
+function renderChapterGrid() {
+  const grid = document.getElementById('chapterGrid')
+  const emojis = ['📦', '🌱', '🌊']
+  let html = ''
+  chapters.forEach(function(ch, i) {
+    const selected = state.selectedChapterIds.indexOf(ch.id) > -1
+    html +=
+      '<div class="chapter-card ' + (selected ? 'selected' : '') + '" onclick="toggleChapter(' + ch.id + ')">' +
+        '<div class="chapter-check">' + (selected ? '<span class="chapter-check-icon">✓</span>' : '') + '</div>' +
+        '<div class="chapter-emoji">' + emojis[i] + '</div>' +
+        '<div class="chapter-card-title">' + ch.title + '</div>' +
+      '</div>'
+  })
+  grid.innerHTML = html
+}
+
+function toggleChapter(chId) {
+  const idx = state.selectedChapterIds.indexOf(chId)
+  if (idx > -1) state.selectedChapterIds.splice(idx, 1)
+  else state.selectedChapterIds.push(chId)
+  renderChapterGrid()
+  updateSelectStats()
+}
+
+function updateSelectStats() {
+  const vocabCount = state.selectedChapterIds.reduce(function(sum, cid) {
+    return sum + vocabulary.filter(function(v) { return v.chapterId === cid }).length
+  }, 0)
+  const patternCount = state.selectedChapterIds.reduce(function(sum, cid) {
+    return sum + sentencePatterns.filter(function(p) { return p.chapterId === cid }).length
+  }, 0)
+  document.getElementById('selectStatsVocab').textContent = '已选词汇：' + vocabCount + ' 个'
+  document.getElementById('selectStatsPattern').textContent = '已选句型：' + patternCount + ' 个'
+}
+
+// 确认选择，进入大厅
+function confirmSelection() {
+  if (state.selectedChapterIds.length === 0) {
+    showToast('请至少选择一个章节')
+    return
+  }
+  // 根据选中章节组装词汇和句型
+  state.selectedVocab = vocabulary.filter(function(v) {
+    return state.selectedChapterIds.indexOf(v.chapterId) > -1
+  })
+  state.selectedPatterns = sentencePatterns.filter(function(p) {
+    return state.selectedChapterIds.indexOf(p.chapterId) > -1
+  })
+  // 保存到 localStorage
+  state.lastSelection.chapterIds = state.selectedChapterIds.slice()
+  saveStorage('lastSelection', state.lastSelection)
+  showToast('已加载 ' + state.selectedVocab.length + ' 词 / ' + state.selectedPatterns.length + ' 句')
+  setTimeout(function() { showPage('page-hall') }, 600)
+}
+
+/* ================================================================
+   游戏大厅逻辑
+   ================================================================ */
+function initHall() {
+  // 生成章节标签
+  if (state.selectedChapterIds.length === 0) {
+    document.getElementById('hallChapterLabel').textContent = '未选择'
+    return
+  }
+  const ids = state.selectedChapterIds.slice().sort()
+  const label = ids.length === 1
+    ? chapters.find(function(c) { return c.id === ids[0] }).title.replace('Chapter ', 'Ch ')
+    : 'Ch ' + ids.join('-')
+  document.getElementById('hallChapterLabel').textContent = label
+}
+
+// 启动游戏
+function startGame(gameId) {
+  if (state.selectedVocab.length === 0 && state.selectedPatterns.length === 0) {
+    showToast('请先选择练习内容')
+    setTimeout(function() { showPage('page-select') }, 800)
+    return
+  }
+  if (gameId === 'match') { showPage('page-game-match'); initMatchGame() }
+  else if (gameId === 'fill') { showPage('page-game-fill'); initFillGame() }
+  else if (gameId === 'goban') { showPage('page-game-goban'); initGobanGame() }
+}
+
+/* ================================================================
+   游戏1：羊了个羊（配对版）
+   ================================================================ */
+let matchState = {
+  cards: [],
+  selectedFirst: null,
+  matchedPairs: 0,
+  totalPairs: 0,
+  score: 0
+}
+
+function initMatchGame() {
+  // 接收选中词汇，限制数量
+  const vocab = limitVocab(state.selectedVocab)
+  if (vocab.length === 0) { showToast('词汇不足'); return }
+
+  matchState.cards = []
+  matchState.selectedFirst = null
+  matchState.matchedPairs = 0
+  matchState.totalPairs = vocab.length
+  matchState.score = 0
+
+  // 构建卡片：每词2张（英文+中文）
+  vocab.forEach(function(v) {
+    matchState.cards.push({ id: 'en_' + v.id, pairKey: v.id, type: 'en', text: v.word, vocab: v, matched: false })
+    matchState.cards.push({ id: 'cn_' + v.id, pairKey: v.id, type: 'cn', text: v.translation, vocab: v, matched: false })
+  })
+  matchState.cards = shuffle(matchState.cards)
+  renderMatchGame()
+}
+
+function renderMatchGame() {
+  const grid = document.getElementById('matchGrid')
+  let html = ''
+  matchState.cards.forEach(function(card) {
+    const selClass = matchState.selectedFirst && matchState.selectedFirst.id === card.id ? ' selected' : ''
+    html +=
+      '<div class="match-card ' + card.type + selClass + (card.matched ? ' matched' : '') + '" onclick="onMatchCardTap(\'' + card.id + '\')">' +
+        (card.matched ? '<span class="match-check check-anim">✓</span>' : '<span class="match-text">' + card.text + '</span>') +
+      '</div>'
+  })
+  grid.innerHTML = html
+  document.getElementById('matchScore').textContent = '得分：' + matchState.score
+  document.getElementById('matchProgress').textContent = matchState.matchedPairs + '/' + matchState.totalPairs + ' 配对'
+}
+
+function onMatchCardTap(cardId) {
+  const card = matchState.cards.find(function(c) { return c.id === cardId })
+  if (!card || card.matched) return
+  if (matchState.selectedFirst && matchState.selectedFirst.id === cardId) {
+    // 取消选择
+    matchState.selectedFirst = null
+    renderMatchGame()
+    return
+  }
+  if (!matchState.selectedFirst) {
+    matchState.selectedFirst = card
+    renderMatchGame()
+    return
+  }
+  // 已有第一张，判断配对
+  const first = matchState.selectedFirst
+  // 必须一张英文一张中文
+  if (first.type === card.type) {
+    // 同类型，切换选中
+    matchState.selectedFirst = card
+    renderMatchGame()
+    return
+  }
+  // 不同类型，检查 pairKey
+  if (first.pairKey === card.pairKey) {
+    // 配对成功
+    card.matched = true
+    first.matched = true
+    matchState.matchedPairs++
+    matchState.score += 10
+    matchState.selectedFirst = null
+    renderMatchGame()
+    // 显示该单词对应的随机句型
+    showPatternToast(card.vocab)
+    // 检查通关
+    if (matchState.matchedPairs >= matchState.totalPairs) {
+      // 更新最高分
+      state.maxScores.match += 1
+      saveStorage('maxScores', state.maxScores)
+      setTimeout(function() {
+        showResultModal('🏆', '全部配对成功！', '得分：' + matchState.score, initMatchGame)
+      }, 800)
+    }
+  } else {
+    // 配对失败，翻回
+    matchState.selectedFirst = null
+    renderMatchGame()
+    showToast('配对失败，再试试')
+  }
+}
+
+// 配对成功后的句型反馈 Toast
+function showPatternToast(vocab) {
+  // 从选中句型中找包含该词的句型，没有就随机取
+  const related = state.selectedPatterns.filter(function(p) { return p.highlight === vocab.word })
+  const pattern = related.length > 0 ? randomPick(related) : randomPick(state.selectedPatterns)
+  if (!pattern) return
+  const c = document.getElementById('patternToastContainer')
+  c.innerHTML =
+    '<div class="toast-pattern-card">' +
+      '<div class="toast-pattern-icon">🎉</div>' +
+      '<div class="toast-pattern-title">配对成功！</div>' +
+      '<div class="toast-pattern-text">' + highlightSentence(pattern.sentence, pattern.highlight) + '</div>' +
+      '<div class="toast-pattern-text" style="color:var(--color-text-light)">' + pattern.translation + '</div>' +
+    '</div>'
+  setTimeout(function() { c.innerHTML = '' }, 2500)
+}
+
+/* ================================================================
+   游戏2：抓大鹅（填空版）
+   ================================================================ */
+let fillState = {
+  patterns: [],
+  vocabPool: [],
+  currentIndex: 0,
+  correctCount: 0,
+  totalQuestions: 5,
+  currentPattern: null,
+  currentOptions: [],
+  answered: false
+}
+
+function initFillGame() {
+  // 接收选中句型和词汇
+  fillState.patterns = state.selectedPatterns.slice()
+  fillState.vocabPool = state.selectedVocab.slice()
+  if (fillState.patterns.length === 0 || fillState.vocabPool.length === 0) {
+    showToast('句型或词汇不足'); return
+  }
+  fillState.currentIndex = 0
+  fillState.correctCount = 0
+  fillState.totalQuestions = 5
+  nextFillQuestion()
+}
+
+function nextFillQuestion() {
+  if (fillState.correctCount >= fillState.totalQuestions) {
+    // 胜利
+    if (fillState.correctCount > state.maxScores.fill) {
+      state.maxScores.fill = fillState.correctCount
+      saveStorage('maxScores', state.maxScores)
+    }
+    showResultModal('🦢', '抓住大鹅了！', '答对 ' + fillState.correctCount + '/' + fillState.totalQuestions + ' 题', initFillGame)
+    return
+  }
+  if (fillState.currentIndex >= fillState.patterns.length) {
+    // 题目用完但未答对5题
+    if (fillState.correctCount > state.maxScores.fill) {
+      state.maxScores.fill = fillState.correctCount
+      saveStorage('maxScores', state.maxScores)
+    }
+    showResultModal('😅', '大鹅跑了…', '答对 ' + fillState.correctCount + '/' + fillState.totalQuestions + ' 题', initFillGame)
+    return
+  }
+  fillState.currentPattern = fillState.patterns[fillState.currentIndex]
+  fillState.answered = false
+  // 生成4个选项
+  fillState.currentOptions = generateFillOptions(fillState.currentPattern, fillState.vocabPool)
+  renderFillQuestion()
+}
+
+// 生成填空选项：1正确 + 3干扰项
+function generateFillOptions(pattern, vocabPool) {
+  // 找到正确答案词汇
+  let correctVocab = vocabPool.find(function(v) { return v.word === pattern.highlight })
+  if (!correctVocab) {
+    // 如果词汇池中没有，从全局找
+    correctVocab = vocabulary.find(function(v) { return v.word === pattern.highlight })
+  }
+  if (!correctVocab) return []
+  // 从词汇池中排除正确答案，取3个干扰项
+  const distractors = shuffle(vocabPool.filter(function(v) { return v.word !== correctVocab.word })).slice(0, 3)
+  const options = shuffle([correctVocab].concat(distractors))
+  return options.map(function(v) {
+    return { word: v.word, translation: v.translation, isCorrect: v.word === correctVocab.word }
+  })
+}
+
+function renderFillQuestion() {
+  const p = fillState.currentPattern
+  // 替换 highlight 为 ___
+  const blankSentence = p.sentence.replace(p.highlight, '______')
+  document.getElementById('fillBlankSentence').textContent = blankSentence
+  document.getElementById('fillPatternCn').textContent = p.translation
+  document.getElementById('fillQIndex').textContent = '第 ' + (fillState.currentIndex + 1) + '/' + fillState.totalQuestions + ' 题'
+  document.getElementById('fillCorrectCount').textContent = '已抓到 ' + fillState.correctCount + '/' + fillState.totalQuestions
+
+  let html = ''
+  fillState.currentOptions.forEach(function(opt, i) {
+    html +=
+      '<div class="fill-option" id="fillOpt_' + i + '" onclick="selectFillOption(' + i + ')">' +
+        '<span class="opt-word">' + opt.word + '</span>' +
+        '<span class="opt-trans">' + opt.translation + '</span>' +
+      '</div>'
+  })
+  document.getElementById('fillOptions').innerHTML = html
+}
+
+function selectFillOption(index) {
+  if (fillState.answered) return
+  fillState.answered = true
+  const opt = fillState.currentOptions[index]
+  const el = document.getElementById('fillOpt_' + index)
+  if (opt.isCorrect) {
+    el.classList.add('correct')
+    fillState.correctCount++
+    showToast('✓ 回答正确！')
+    setTimeout(function() {
+      fillState.currentIndex++
+      nextFillQuestion()
+    }, 1000)
+  } else {
+    el.classList.add('wrong')
+    el.classList.add('shake-anim')
+    // 显示正确答案
+    fillState.currentOptions.forEach(function(o, i) {
+      if (o.isCorrect) document.getElementById('fillOpt_' + i).classList.add('correct')
+    })
+    showToast('✗ 正确答案：' + opt.word)
+    setTimeout(function() {
+      fillState.currentIndex++
+      nextFillQuestion()
+    }, 1500)
+  }
+}
+
+/* ================================================================
+   游戏3：五子棋（答题版）
+   ================================================================ */
+const GOBAN_SIZE = 15
+const GOBAN_CELL = 28   // 每格像素
+let gobanState = {
+  board: [],
+  currentTurn: 1,   // 1=黑(玩家) 2=白(AI)
+  gameOver: false,
+  winner: 0,
+  pendingRow: -1,
+  pendingCol: -1,
+  quizOptions: [],
+  quizAnswered: false,
+  stats: { black: 0, white: 0 }  // 胜场统计
+}
+
+function initGobanGame() {
+  gobanState.board = []
+  for (let i = 0; i < GOBAN_SIZE; i++) {
+    gobanState.board.push(new Array(GOBAN_SIZE).fill(0))
+  }
+  gobanState.currentTurn = 1
+  gobanState.gameOver = false
+  gobanState.winner = 0
+  gobanState.pendingRow = -1
+  gobanState.pendingCol = -1
+  gobanState.stats.black = state.maxScores.goban || 0
+  gobanState.stats.white = 0
+  renderGobanBoard()
+  updateGobanStatus()
+}
+
+function renderGobanBoard() {
+  const board = document.getElementById('gobanBoard')
+  const totalSize = GOBAN_CELL * (GOBAN_SIZE - 1) + 20
+  board.style.width = totalSize + 'px'
+  board.style.height = totalSize + 'px'
+  board.style.backgroundSize = GOBAN_CELL + 'px ' + GOBAN_CELL + 'px'
+  board.style.backgroundPosition = '10px 10px'
+  let html = ''
+  for (let r = 0; r < GOBAN_SIZE; r++) {
+    for (let c = 0; c < GOBAN_SIZE; c++) {
+      const x = c * GOBAN_CELL + 10
+      const y = r * GOBAN_CELL + 10
+      const stone = gobanState.board[r][c]
+      html += '<div class="cell" style="left:' + x + 'px;top:' + y + 'px;width:' + GOBAN_CELL + 'px;height:' + GOBAN_CELL + 'px;" onclick="onGobanCellTap(' + r + ',' + c + ')">'
+      if (stone === 1) html += '<div class="stone black"></div>'
+      else if (stone === 2) html += '<div class="stone white"></div>'
+      html += '</div>'
+    }
+  }
+  board.innerHTML = html
+}
+
+function updateGobanStatus() {
+  const badge = document.getElementById('gobanTurnBadge')
+  if (gobanState.currentTurn === 1) {
+    badge.className = 'goban-turn-badge black-turn'
+    badge.innerHTML = '<div class="turn-stone black"></div><span>你的回合</span>'
+  } else {
+    badge.className = 'goban-turn-badge white-turn'
+    badge.innerHTML = '<div class="turn-stone white"></div><span>AI 思考中…</span>'
+  }
+  document.getElementById('gobanBlackScore').textContent = gobanState.stats.black
+  document.getElementById('gobanWhiteScore').textContent = gobanState.stats.white
+}
+
+// 玩家点击棋盘交叉点
+function onGobanCellTap(row, col) {
+  if (gobanState.gameOver) return
+  if (gobanState.currentTurn !== 1) return   // 不是玩家回合
+  if (gobanState.board[row][col] !== 0) return  // 已有棋子
+
+  // 弹出答题
+  gobanState.pendingRow = row
+  gobanState.pendingCol = col
+  showGobanQuiz()
+}
+
+// 显示五子棋答题弹窗
+function showGobanQuiz() {
+  const patterns = state.selectedPatterns
+  if (!patterns || patterns.length === 0) { showToast('句型不足'); return }
+  const quizPattern = randomPick(patterns)
+  // 生成4个英文选项（1正确+3干扰）
+  const distractors = shuffle(patterns.filter(function(p) { return p.id !== quizPattern.id })).slice(0, 3)
+  const options = shuffle([quizPattern].concat(distractors))
+  gobanState.quizOptions = options.map(function(p) {
+    return { sentence: p.sentence, isCorrect: p.id === quizPattern.id }
+  })
+  gobanState.quizAnswered = false
+
+  let html =
+    '<div class="quiz-title">请选择正确的英文翻译</div>' +
+    '<div class="quiz-question">' + quizPattern.translation + '</div>' +
+    '<div class="quiz-options">'
+  gobanState.quizOptions.forEach(function(opt, i) {
+    html += '<div class="quiz-option" id="gobanOpt_' + i + '" onclick="selectGobanQuiz(' + i + ')">' + opt.sentence + '</div>'
+  })
+  html += '</div>'
+  showModal(html)
+}
+
+function selectGobanQuiz(index) {
+  if (gobanState.quizAnswered) return
+  gobanState.quizAnswered = true
+  const opt = gobanState.quizOptions[index]
+  const el = document.getElementById('gobanOpt_' + index)
+  if (opt.isCorrect) {
+    el.classList.add('correct')
+    setTimeout(function() {
+      closeModal()
+      // 答对，落子
+      const r = gobanState.pendingRow
+      const c = gobanState.pendingCol
+      gobanState.board[r][c] = 1
+      renderGobanBoard()
+      // 检查胜利
+      if (checkGobanWin(r, c, 1)) {
+        gobanState.gameOver = true
+        gobanState.winner = 1
+        gobanState.stats.black++
+        state.maxScores.goban = gobanState.stats.black
+        saveStorage('maxScores', state.maxScores)
+        updateGobanStatus()
+        setTimeout(function() {
+          showResultModal('🎉', '恭喜你赢了！', '黑棋胜场：' + gobanState.stats.black, initGobanGame)
+        }, 500)
+        return
+      }
+      // 轮到 AI
+      gobanState.currentTurn = 2
+      updateGobanStatus()
+      setTimeout(function() { gobanAITurn() }, 800)
+    }, 800)
+  } else {
+    el.classList.add('wrong')
+    el.classList.add('shake-anim')
+    // 显示正确答案
+    gobanState.quizOptions.forEach(function(o, i) {
+      if (o.isCorrect) document.getElementById('gobanOpt_' + i).classList.add('correct')
+    })
+    setTimeout(function() {
+      closeModal()
+      showToast('答错，本回合禁手')
+      // 答错，禁手，直接轮到 AI
+      gobanState.currentTurn = 2
+      updateGobanStatus()
+      setTimeout(function() { gobanAITurn() }, 800)
+    }, 1500)
+  }
+}
+
+// AI 回合：简单贪心策略
+function gobanAITurn() {
+  if (gobanState.gameOver) return
+  const move = gobanAI(gobanState.board, 2)
+  if (!move) return
+  const r = move[0], c = move[1]
+  gobanState.board[r][c] = 2
+  renderGobanBoard()
+  if (checkGobanWin(r, c, 2)) {
+    gobanState.gameOver = true
+    gobanState.winner = 2
+    gobanState.stats.white++
+    updateGobanStatus()
+    setTimeout(function() {
+      showResultModal('🤖', 'AI 获胜了', '再接再厉！', initGobanGame)
+    }, 500)
+    return
+  }
+  gobanState.currentTurn = 1
+  updateGobanStatus()
+}
+
+// AI 评估函数：选择最优落子位置
+function gobanAI(board, player) {
+  const opponent = player === 2 ? 1 : 2
+  let bestScore = -1
+  let bestMove = null
+  for (let r = 0; r < GOBAN_SIZE; r++) {
+    for (let c = 0; c < GOBAN_SIZE; c++) {
+      if (board[r][c] !== 0) continue
+      const aiScore = evalGobanPos(board, r, c, player)
+      const oppScore = evalGobanPos(board, r, c, opponent)
+      const score = Math.max(aiScore, oppScore * 0.8)
+      if (score > bestScore) {
+        bestScore = score
+        bestMove = [r, c]
+      }
+    }
+  }
+  return bestMove || [7, 7]
+}
+
+// 评估在 (row,col) 落子的得分
+function evalGobanPos(board, row, col, player) {
+  const dirs = [[0,1],[1,0],[1,1],[1,-1]]
+  let total = 0
+  for (const d of dirs) {
+    let count = 1, openEnds = 0
+    for (let i = 1; i < 5; i++) {
+      const nr = row + d[0]*i, nc = col + d[1]*i
+      if (nr<0||nr>=GOBAN_SIZE||nc<0||nc>=GOBAN_SIZE) break
+      if (board[nr][nc] === player) count++
+      else { if (board[nr][nc] === 0) openEnds++; break }
+    }
+    for (let i = 1; i < 5; i++) {
+      const nr = row - d[0]*i, nc = col - d[1]*i
+      if (nr<0||nr>=GOBAN_SIZE||nc<0||nc>=GOBAN_SIZE) break
+      if (board[nr][nc] === player) count++
+      else { if (board[nr][nc] === 0) openEnds++; break }
+    }
+    if (count >= 5) total += 100000
+    else if (count === 4 && openEnds >= 2) total += 10000
+    else if (count === 4 && openEnds === 1) total += 1000
+    else if (count === 3 && openEnds >= 2) total += 500
+    else if (count === 3 && openEnds === 1) total += 100
+    else if (count === 2 && openEnds >= 2) total += 50
+    else if (count === 2 && openEnds === 1) total += 10
+    else if (count === 1 && openEnds >= 2) total += 5
+  }
+  return total
+}
+
+// 检查五子棋胜负
+function checkGobanWin(board, row, col, player) {
+  const dirs = [[0,1],[1,0],[1,1],[1,-1]]
+  for (const d of dirs) {
+    let count = 1
+    for (let i = 1; i < 5; i++) {
+      const nr = row + d[0]*i, nc = col + d[1]*i
+      if (nr<0||nr>=GOBAN_SIZE||nc<0||nc>=GOBAN_SIZE||board[nr][nc] !== player) break
+      count++
+    }
+    for (let i = 1; i < 5; i++) {
+      const nr = row - d[0]*i, nc = col - d[1]*i
+      if (nr<0||nr>=GOBAN_SIZE||nc<0||nc>=GOBAN_SIZE||board[nr][nc] !== player) break
+      count++
+    }
+    if (count >= 5) return true
+  }
+  return false
+}
+
+/* ================================================================
+   个人页逻辑
+   ================================================================ */
+function initProfile() {
+  document.getElementById('profileTotalVocab').textContent = vocabulary.length
+  document.getElementById('profileFavCount').textContent = state.favorites.length
+  document.getElementById('scoreMatch').textContent = state.maxScores.match
+  document.getElementById('scoreFill').textContent = state.maxScores.fill
+  document.getElementById('scoreGoban').textContent = state.maxScores.goban
+
+  // 渲染收藏列表
+  const list = document.getElementById('profileFavList')
+  if (state.favorites.length === 0) {
+    list.innerHTML = '<div class="empty-text">还没有收藏的词汇哦~</div>'
+    return
+  }
+  let html = ''
+  state.favorites.forEach(function(fid) {
+    const v = vocabulary.find(function(x) { return x.id === fid })
+    if (v) {
+      html +=
+        '<div class="fav-item">' +
+          '<div class="fav-item-info">' +
+            '<span class="fav-item-word">' + v.word + ' <span style="font-size:11px;color:#888">' + v.phonetic + '</span></span>' +
+            '<span class="fav-item-trans">' + v.translation + '</span>' +
+          '</div>' +
+          '<span class="fav-item-star">★</span>' +
+        '</div>'
+    }
+  })
+  list.innerHTML = html
+
+  // 生词本摘要
+  var wbSummary = document.getElementById('profileWordbookSummary')
+  if (state.wordbook.length === 0) {
+    wbSummary.innerHTML = '<div class="empty-text">还没有收集生词哦~</div>'
+  } else {
+    wbSummary.innerHTML =
+      '<div class="fav-item" onclick="showPage(\'page-wordbook\')" style="cursor:pointer">' +
+        '<div class="fav-item-info">' +
+          '<span class="fav-item-word">共 ' + state.wordbook.length + ' 个生词</span>' +
+          '<span class="fav-item-trans">点击查看全部</span>' +
+        '</div>' +
+        '<span class="fav-item-star">›</span>' +
+      '</div>'
+  }
+}
+
+/* ================================================================
+   阅读工作台逻辑
+   ================================================================ */
+let readerState = { chapterId: 0, fontSize: 17 }
+
+function initReading() {
+  var list = document.getElementById('readingChapterList')
+  var emojis = ['📦', '🌱', '🌊', '🏠', '🌲', '🐻', '🌟', '🍞', '🚪', '📖', '🔑', '🌧️', '🪵', '🧺', '🌙', '🐿️', '🌻']
+  var html = ''
+  chapterTexts.forEach(function(ch, i) {
+    var wordCount = ch.paragraphs.join(' ').split(/\s+/).length
+    var wbCount = state.wordbook.filter(function(w) { return w.chapterId === ch.chapterId }).length
+    html +=
+      '<div class="chapter-read-card" onclick="openReader(' + ch.chapterId + ')">' +
+        '<div class="chapter-read-emoji">' + emojis[i % emojis.length] + '</div>' +
+        '<div class="chapter-read-info">' +
+          '<div class="chapter-read-title">' + ch.title + '</div>' +
+          '<div class="chapter-read-desc">约 ' + wordCount + ' 词</div>' +
+          '<div class="chapter-read-progress">已收集 ' + wbCount + ' 个生词</div>' +
+        '</div>' +
+        '<div style="font-size:20px;color:var(--color-text-light)">›</div>' +
+      '</div>'
+  })
+  list.innerHTML = html
+  document.getElementById('wordbookCount').textContent = state.wordbook.length
+}
+
+function openReader(chapterId) {
+  readerState.chapterId = chapterId
+  var ch = chapterTexts.find(function(c) { return c.chapterId === chapterId })
+  if (!ch) return
+  document.getElementById('readerChapterTitle').textContent = ch.title.replace('Chapter ', 'Ch ')
+  var html = ''
+  ch.paragraphs.forEach(function(para) {
+    // 将每个英文单词（含撇号）包裹为可点击 span
+    var rendered = para.replace(/([a-zA-Z']+)/g, function(match) {
+      var lower = match.toLowerCase()
+      var inVocab = vocabulary.find(function(v) { return v.word.toLowerCase() === lower })
+      var inWb = state.wordbook.find(function(w) { return w.word === lower })
+      var cls = 'reading-word'
+      if (inVocab) cls += ' in-vocab'
+      if (inWb) cls += ' in-wordbook'
+      // 转义单词中的单引号，防止 JS 字符串断裂
+      var safeWord = match.replace(/'/g, "\\'")
+      return '<span class="' + cls + '" data-word="' + match + '" onclick="onWordTap(\'' + safeWord + '\')">' + match + '</span>'
+    })
+    html += '<p class="reader-paragraph">' + rendered + '</p>'
+  })
+  document.getElementById('readerContent').innerHTML = html
+  document.getElementById('readerContent').style.fontSize = readerState.fontSize + 'px'
+  document.getElementById('readerFontSizeLabel').textContent = readerState.fontSize + 'px'
+  updateReaderLangBtn()
+  // 更新"下一章"按钮状态
+  var nextBtn = document.getElementById('readerNextBtn')
+  if (nextBtn) {
+    var maxId = chapterTexts.length ? chapterTexts[chapterTexts.length - 1].chapterId : 0
+    if (chapterId >= maxId) {
+      nextBtn.textContent = '✅ 已是最后一章'
+      nextBtn.disabled = true
+      nextBtn.style.opacity = '0.5'
+    } else {
+      nextBtn.textContent = '📖 下一章'
+      nextBtn.disabled = false
+      nextBtn.style.opacity = '1'
+    }
+  }
+  showPage('page-reader')
+}
+
+function goNextChapter() {
+  var maxId = chapterTexts.length ? chapterTexts[chapterTexts.length - 1].chapterId : 0
+  if (readerState.chapterId >= maxId) {
+    showModal('<div class="modal-title">🎉 恭喜读完</div><p style="margin:12px 0">你已经读完了第一季全部章节！</p><button class="btn btn-primary" style="width:100%" onclick="closeModal();showPage(\'page-reading\')">返回章节列表</button>')
+    return
+  }
+  openReader(readerState.chapterId + 1)
+  document.getElementById('page-reader').scrollTop = 0
+}
+
+function adjustReaderFont(delta) {
+  readerState.fontSize = Math.max(14, Math.min(24, readerState.fontSize + delta))
+  document.getElementById('readerContent').style.fontSize = readerState.fontSize + 'px'
+  document.getElementById('readerFontSizeLabel').textContent = readerState.fontSize + 'px'
+}
+
+// 单词点击弹窗
+function onWordTap(word) {
+  var lower = word.toLowerCase()
+  var vocab = vocabulary.find(function(v) { return v.word.toLowerCase() === lower })
+  var wbEntry = state.wordbook.find(function(w) { return w.word === lower })
+  var isInWordbook = !!wbEntry
+
+  var phonetic = vocab ? vocab.phonetic : (wbEntry ? wbEntry.phonetic : '')
+  var translation = vocab ? vocab.translation : (wbEntry ? wbEntry.translation : '（该词不在词汇表中）')
+  var vocabId = vocab ? vocab.id : null
+
+  // 从当前章节文本中提取包含该词的示例句子
+  var example = findExampleSentence(lower)
+
+  var html =
+    '<div class="word-modal-box">' +
+      '<div class="word-modal-word">' + word + '</div>' +
+      (phonetic ? '<div class="word-modal-phonetic">' + phonetic + '</div>' : '<div class="word-modal-phonetic" style="opacity:0.5">点击下方有道词典查看完整音标</div>') +
+      '<div class="word-modal-trans">' + translation + '</div>' +
+      // 英式/美式发音按钮
+      '<div class="word-modal-pron-row">' +
+        '<div class="word-pron-btn" id="pronGB" onclick="speakWord(\'' + lower + "', 'en-GB')\">" +
+          '<span class="flag">🇬🇧</span><span>英式</span>' +
+        '</div>' +
+        '<div class="word-pron-btn" id="pronUS" onclick="speakWord(\'' + lower + "', 'en-US')\">" +
+          '<span class="flag">🇺🇸</span><span>美式</span>' +
+        '</div>' +
+      '</div>' +
+      // 示例句子
+      (example ? '<div class="word-modal-example">' +
+        '<div class="word-modal-example-label">📖 例句</div>' +
+        '<div class="word-modal-example-en">' + highlightWordInSentence(example.en, lower) + '</div>' +
+        '<div class="word-modal-example-cn">' + example.cn + '</div>' +
+      '</div>' : '') +
+      // 操作按钮
+      '<div class="word-modal-actions">' +
+        (isInWordbook
+          ? '<button class="btn btn-outline" onclick="removeFromWordbookAndRefresh(\'' + lower + '\')">移出生词本</button>'
+          : '<button class="btn btn-primary" onclick="addToWordbookFromReader(\'' + lower + '\')">加入生词本</button>'
+        ) +
+        // 有道词典真人发音 - 内嵌展开
+        '<div class="word-modal-link" id="youdaoVoiceBtn" onclick="toggleYoudaoExpand(\'voice\', \'' + lower + '\')">🎵 有道词典真人发音</div>' +
+        '<div class="word-modal-expand" id="youdaoVoiceExpand"><div class="word-modal-expand-inner"></div></div>' +
+        // 有道词典详细释义 - 内嵌展开
+        '<div class="word-modal-link" id="youdaoDictBtn" onclick="toggleYoudaoExpand(\'dict\', \'' + lower + '\')">📖 有道词典详细释义</div>' +
+        '<div class="word-modal-expand" id="youdaoDictExpand"><div class="word-modal-expand-inner"></div></div>' +
+      '</div>' +
+    '</div>'
+  showModal(html)
+}
+
+// 从当前章节文本中查找包含目标单词的句子作为例句
+function findExampleSentence(wordLower) {
+  var ch = chapterTexts.find(function(c) { return c.chapterId === readerState.chapterId })
+  if (!ch) return null
+  // 遍历每个段落，在段落内查找包含目标单词的句子
+  var wordRegex = new RegExp('\\b' + wordLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i')
+  for (var pi = 0; pi < ch.paragraphs.length; pi++) {
+    var para = ch.paragraphs[pi]
+    // 按句号、问号、感叹号分割句子
+    var sents = para.split(/(?<=[.!?])\s+/)
+    for (var si = 0; si < sents.length; si++) {
+      var trimmed = sents[si].trim()
+      if (trimmed.length < 8 || trimmed.length > 200) continue
+      if (wordRegex.test(trimmed)) {
+        // 找到匹配句子，获取该段落的中文翻译
+        var cnTrans = ''
+        // 优先匹配句型库中的精确翻译
+        var matchedPattern = sentencePatterns.find(function(p) {
+          return p.sentence.toLowerCase().indexOf(trimmed.toLowerCase().substring(0, 25)) > -1
+        })
+        if (matchedPattern) {
+          cnTrans = matchedPattern.translation
+        } else if (typeof paraTranslations !== 'undefined' && paraTranslations[ch.chapterId] && paraTranslations[ch.chapterId][pi]) {
+          // 使用段落级中文翻译
+          cnTrans = paraTranslations[ch.chapterId][pi]
+        } else {
+          cnTrans = '（本章原句）'
+        }
+        return { en: trimmed, cn: cnTrans }
+      }
+    }
+  }
+  return null
+}
+
+// 在例句中高亮目标单词
+function highlightWordInSentence(sentence, wordLower) {
+  var escaped = wordLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return sentence.replace(new RegExp('\\b(' + escaped + ')\\b', 'gi'), '<span class="ex-word">$1</span>')
+}
+
+// 有道词典内嵌展开/收起
+function toggleYoudaoExpand(type, word) {
+  var btnId = type === 'voice' ? 'youdaoVoiceBtn' : 'youdaoDictBtn'
+  var expandId = type === 'voice' ? 'youdaoVoiceExpand' : 'youdaoDictExpand'
+  var btn = document.getElementById(btnId)
+  var expand = document.getElementById(expandId)
+  if (!btn || !expand) return
+
+  if (expand.classList.contains('open')) {
+    // 收起
+    expand.classList.remove('open')
+    btn.classList.remove('expanded')
+    expand.querySelector('.word-modal-expand-inner').innerHTML = ''
+    return
+  }
+  // 展开
+  expand.classList.add('open')
+  btn.classList.add('expanded')
+  var inner = expand.querySelector('.word-modal-expand-inner')
+  if (type === 'voice') {
+    // 有道词典真人发音音频
+    inner.innerHTML = '<audio controls autoplay style="width:100%"><source src="https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(word) + '&type=2" type="audio/mp3">您的浏览器不支持音频播放</audio>' +
+      '<div style="font-size:11px;color:var(--color-text-light);text-align:center;margin-top:6px">有道真人发音 · 点击播放器可重播</div>'
+  } else {
+    // 有道词典详细释义 iframe
+    inner.innerHTML = '<iframe src="https://mobile.youdao.com/dict?le=eng&q=' + encodeURIComponent(word) + '" sandbox="allow-scripts allow-same-origin"></iframe>'
+  }
+}
+
+// Web Speech API 发音
+function speakWord(word, lang) {
+  if (!('speechSynthesis' in window)) { showToast('浏览器不支持语音合成'); return }
+  window.speechSynthesis.cancel()
+  var utter = new SpeechSynthesisUtterance(word)
+  utter.lang = lang
+  utter.rate = 0.8
+  utter.pitch = 1
+  // 视觉反馈
+  var btnId = lang === 'en-GB' ? 'pronGB' : 'pronUS'
+  var btn = document.getElementById(btnId)
+  if (btn) btn.classList.add('playing')
+  utter.onend = function() { if (btn) btn.classList.remove('playing') }
+  utter.onerror = function() { if (btn) btn.classList.remove('playing'); showToast('发音失败，请重试') }
+  // 尝试选择对应语言的语音引擎
+  var voices = window.speechSynthesis.getVoices()
+  var matched = voices.find(function(v) { return v.lang === lang })
+  if (matched) utter.voice = matched
+  window.speechSynthesis.speak(utter)
+  state.speechLang = lang
+  saveStorage('speechLang', state.speechLang)
+}
+
+// 语音列表异步加载（某些浏览器需要）
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = function() {}
+}
+
+function toggleReaderLang() {
+  var newLang = state.speechLang === 'en-GB' ? 'en-US' : 'en-GB'
+  state.speechLang = newLang
+  saveStorage('speechLang', state.speechLang)
+  updateReaderLangBtn()
+  showToast(newLang === 'en-GB' ? '已切换为英式发音' : '已切换为美式发音')
+}
+
+function updateReaderLangBtn() {
+  var btn = document.getElementById('readerLangBtn')
+  if (!btn) return
+  btn.textContent = state.speechLang === 'en-GB' ? '🇬🇧 英式' : '🇺🇸 美式'
+}
+
+// 从阅读页加入生词本
+function addToWordbookFromReader(word) {
+  var lower = word.toLowerCase()
+  var vocab = vocabulary.find(function(v) { return v.word.toLowerCase() === lower })
+  addToWordbook(lower, vocab ? vocab.phonetic : '', vocab ? vocab.translation : '', readerState.chapterId, vocab ? vocab.id : null)
+  closeModal()
+  document.querySelectorAll('.reading-word[data-word]').forEach(function(el) {
+    if (el.dataset.word.toLowerCase() === lower) el.classList.add('in-wordbook')
+  })
+}
+
+function removeFromWordbookAndRefresh(word) {
+  removeFromWordbook(word)
+  closeModal()
+  document.querySelectorAll('.reading-word[data-word]').forEach(function(el) {
+    if (el.dataset.word.toLowerCase() === word.toLowerCase()) el.classList.remove('in-wordbook')
+  })
+}
+
+// 生词本页面渲染
+function initWordbook() {
+  var list = document.getElementById('wordbookList')
+  if (state.wordbook.length === 0) {
+    list.innerHTML = '<div class="empty-text">还没有收集生词哦~<br>去阅读正文中点击单词即可加入</div>'
+    return
+  }
+  var sorted = state.wordbook.slice().sort(function(a, b) { return b.addedAt - a.addedAt })
+  var html = ''
+  sorted.forEach(function(w) {
+    html +=
+      '<div class="wordbook-item">' +
+        '<div class="wordbook-item-info">' +
+          '<span class="wordbook-item-word">' + w.word +
+            (w.phonetic ? ' <span style="font-size:11px;color:#888">' + w.phonetic + '</span>' : '') +
+          '</span>' +
+          '<span class="wordbook-item-trans">' + (w.translation || '暂无释义') + '</span>' +
+        '</div>' +
+        '<div class="wordbook-item-actions">' +
+          '<div class="wordbook-play-btn" onclick="speakWord(\'' + w.word + "', '" + state.speechLang + "')\">▶</div>" +
+          '<div class="wordbook-del-btn" onclick="deleteFromWordbook(\'' + w.word + '\')">✕</div>' +
+        '</div>' +
+      '</div>'
+  })
+  list.innerHTML = html
+}
+
+function deleteFromWordbook(word) {
+  removeFromWordbook(word)
+  initWordbook()
+}
+
+/* ================================================================
+   发音练习模块逻辑
+   ================================================================ */
+let speakingState = {
+  chapterId: 0,
+  sentences: [],
+  currentIndex: 0,
+  totalScore: 0,
+  mediaRecorder: null,
+  audioChunks: [],
+  audioStream: null,
+  isRecording: false,
+  recordStartTime: 0,
+  recordDuration: 0,
+  audioContext: null,
+  analyser: null,
+  volumeData: [],
+  waveAnimationId: null,
+  standardDuration: 0
+}
+
+function initSpeaking() {
+  var list = document.getElementById('speakingChapterList')
+  var emojis = ['📦', '🌱', '🌊', '🏠', '🌲', '🐻', '🌟', '🍞', '🚪', '📖', '🔑', '🌧️', '🪵', '🧺', '🌙', '🐿️', '🌻']
+  var html = ''
+  chapterTexts.forEach(function(ch, i) {
+    var sentenceCount = ch.paragraphs.join(' ').split(/[.!?]+/).filter(function(s) { return s.trim().length > 5 }).length
+    html +=
+      '<div class="speaking-chapter-card" onclick="startSpeaking(' + ch.chapterId + ')">' +
+        '<div class="speaking-chapter-emoji">' + emojis[i % emojis.length] + '</div>' +
+        '<div style="flex:1">' +
+          '<div class="speaking-chapter-title">' + ch.title + '</div>' +
+          '<div class="speaking-chapter-desc">共 ' + sentenceCount + ' 句可练习</div>' +
+        '</div>' +
+        '<div style="font-size:20px;color:var(--color-text-light)">›</div>' +
+      '</div>'
+  })
+  list.innerHTML = html
+}
+
+function showSpeakingChapterSelect() {
+  document.getElementById('speakingChapterSelect').style.display = 'block'
+  document.getElementById('speakingPracticeArea').style.display = 'none'
+  document.getElementById('speakingTitle').textContent = '🎙️ 发音练习'
+}
+
+function startSpeaking(chapterId) {
+  speakingState.chapterId = chapterId
+  var ch = chapterTexts.find(function(c) { return c.chapterId === chapterId })
+  if (!ch) return
+  var allText = ch.paragraphs.join(' ')
+  var sentences = allText.split(/[.!?]+/).filter(function(s) {
+    return s.trim().length > 5
+  }).map(function(s) { return s.trim() })
+  speakingState.sentences = sentences.slice(0, 5)
+  speakingState.currentIndex = 0
+  speakingState.totalScore = 0
+  document.getElementById('speakingChapterSelect').style.display = 'none'
+  document.getElementById('speakingPracticeArea').style.display = 'block'
+  var chTitle = ch.title.replace('Chapter ', 'Ch ')
+  document.getElementById('speakingTitle').textContent = '🎙️ ' + chTitle + ' 口语练习'
+  renderSpeakingSentence()
+}
+
+function renderSpeakingSentence() {
+  var idx = speakingState.currentIndex
+  var sentence = speakingState.sentences[idx]
+  // 尝试匹配中文翻译
+  var matchedPattern = sentencePatterns.find(function(p) {
+    return p.sentence.toLowerCase().indexOf(sentence.toLowerCase().substring(0, 20)) > -1
+  })
+  document.getElementById('speakingSentence').textContent = sentence + '.'
+  document.getElementById('speakingSentenceCn').textContent =
+    matchedPattern ? matchedPattern.translation : '（尝试朗读这句英文）'
+  document.getElementById('speakingProgress').textContent =
+    '第 ' + (idx + 1) + '/' + speakingState.sentences.length + ' 句'
+  document.getElementById('speakingScore').textContent = '⭐ ' + speakingState.totalScore
+  document.getElementById('playbackCard').style.display = 'none'
+  document.getElementById('waveCanvas').style.display = 'none'
+  document.getElementById('recordTimer').textContent = ''
+  document.getElementById('recordBtn').classList.remove('recording')
+  document.getElementById('recordIcon').textContent = '🎤'
+  document.getElementById('recordText').textContent = '开始录音'
+  // 估算标准时长（词数 × 500ms）
+  var wordCount = sentence.split(/\s+/).length
+  speakingState.standardDuration = wordCount * 500
+}
+
+function playStandardSentence() {
+  var sentence = speakingState.sentences[speakingState.currentIndex] + '.'
+  if (!('speechSynthesis' in window)) { showToast('浏览器不支持语音合成'); return }
+  window.speechSynthesis.cancel()
+  var utter = new SpeechSynthesisUtterance(sentence)
+  utter.lang = state.speechLang
+  utter.rate = 0.7
+  var voices = window.speechSynthesis.getVoices()
+  var matched = voices.find(function(v) { return v.lang === state.speechLang })
+  if (matched) utter.voice = matched
+  window.speechSynthesis.speak(utter)
+}
+
+// 录音控制
+async function toggleRecording() {
+  if (speakingState.isRecording) {
+    stopRecording()
+  } else {
+    await startRecording()
+  }
+}
+
+async function startRecording() {
+  try {
+    speakingState.audioStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+  } catch (e) {
+    showToast('麦克风权限被拒绝，请在浏览器设置中允许')
+    return
+  }
+  speakingState.audioChunks = []
+  speakingState.volumeData = []
+  speakingState.recordStartTime = Date.now()
+
+  // 检测支持的音频格式
+  var mimeType = 'audio/webm'
+  if (!MediaRecorder.isTypeSupported(mimeType)) {
+    mimeType = ''  // 使用默认格式
+  }
+  speakingState.mediaRecorder = new MediaRecorder(
+    speakingState.audioStream,
+    mimeType ? { mimeType: mimeType } : undefined
+  )
+  speakingState.mediaRecorder.ondataavailable = function(e) {
+    if (e.data.size > 0) speakingState.audioChunks.push(e.data)
+  }
+  speakingState.mediaRecorder.onstop = function() {
+    var blob = new Blob(speakingState.audioChunks, { type: mimeType || 'audio/webm' })
+    var audioUrl = URL.createObjectURL(blob)
+    var audio = document.getElementById('playbackAudio')
+    audio.src = audioUrl
+    speakingState.recordDuration = Date.now() - speakingState.recordStartTime
+    var score = calculateSpeakingScore()
+    showSpeakingScore(score)
+    speakingState.audioStream.getTracks().forEach(function(t) { t.stop() })
+    if (speakingState.waveAnimationId) cancelAnimationFrame(speakingState.waveAnimationId)
+  }
+
+  // 音量分析
+  speakingState.audioContext = new (window.AudioContext || window.webkitAudioContext)()
+  var source = speakingState.audioContext.createMediaStreamSource(speakingState.audioStream)
+  speakingState.analyser = speakingState.audioContext.createAnalyser()
+  speakingState.analyser.fftSize = 256
+  source.connect(speakingState.analyser)
+
+  speakingState.mediaRecorder.start()
+  speakingState.isRecording = true
+  document.getElementById('recordBtn').classList.add('recording')
+  document.getElementById('recordIcon').textContent = '⏹'
+  document.getElementById('recordText').textContent = '停止录音'
+  document.getElementById('recordTimer').textContent = '录音中... 0.0s'
+  document.getElementById('waveCanvas').style.display = 'block'
+  document.getElementById('playbackCard').style.display = 'none'
+  startWaveVisualization()
+}
+
+function stopRecording() {
+  if (!speakingState.isRecording) return
+  speakingState.mediaRecorder.stop()
+  speakingState.isRecording = false
+  document.getElementById('recordBtn').classList.remove('recording')
+  document.getElementById('recordIcon').textContent = '🎤'
+  document.getElementById('recordText').textContent = '开始录音'
+}
+
+function startWaveVisualization() {
+  var canvas = document.getElementById('waveCanvas')
+  var ctx = canvas.getContext('2d')
+  var dataArray = new Uint8Array(speakingState.analyser.frequencyBinCount)
+  function draw() {
+    if (!speakingState.isRecording) return
+    speakingState.waveAnimationId = requestAnimationFrame(draw)
+    speakingState.analyser.getByteFrequencyData(dataArray)
+    var sum = 0
+    for (var i = 0; i < dataArray.length; i++) sum += dataArray[i]
+    speakingState.volumeData.push(sum / dataArray.length)
+    var elapsed = (Date.now() - speakingState.recordStartTime) / 1000
+    document.getElementById('recordTimer').textContent = '录音中... ' + elapsed.toFixed(1) + 's'
+    ctx.fillStyle = '#FFF8F0'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = '#FF8C42'
+    var barWidth = canvas.width / dataArray.length
+    for (var i = 0; i < dataArray.length; i++) {
+      var barHeight = (dataArray[i] / 255) * canvas.height
+      ctx.fillRect(i * barWidth, canvas.height - barHeight, barWidth - 1, barHeight)
+    }
+  }
+  draw()
+}
+
+// 评分算法（时长匹配 0-50 + 音量活跃 0-50）
+function calculateSpeakingScore() {
+  var duration = speakingState.recordDuration
+  var standard = speakingState.standardDuration
+  var ratio = duration / standard
+  var durationScore
+  if (ratio < 0.3) durationScore = 10
+  else if (ratio < 0.5) durationScore = 20
+  else if (ratio < 0.7) durationScore = 30
+  else if (ratio <= 1.5) durationScore = 50
+  else if (ratio <= 2.0) durationScore = 35
+  else durationScore = 20
+
+  var volumes = speakingState.volumeData
+  if (volumes.length === 0) return { stars: 1, durationScore: 0, volumeScore: 0, total: 0 }
+  var avgVolume = volumes.reduce(function(a, b) { return a + b }, 0) / volumes.length
+  var activeFrames = volumes.filter(function(v) { return v > 10 }).length
+  var activeRatio = activeFrames / volumes.length
+  var volumeScore
+  if (avgVolume < 5) volumeScore = 5
+  else if (avgVolume < 15) volumeScore = 20
+  else if (avgVolume < 30) volumeScore = 35
+  else if (avgVolume < 60) volumeScore = 50
+  else volumeScore = 40
+  if (activeRatio < 0.3) volumeScore *= 0.5
+  else if (activeRatio < 0.5) volumeScore *= 0.7
+
+  var total = Math.round(durationScore + volumeScore)
+  var stars
+  if (total >= 80) stars = 5
+  else if (total >= 60) stars = 4
+  else if (total >= 40) stars = 3
+  else if (total >= 20) stars = 2
+  else stars = 1
+  return { stars: stars, durationScore: Math.round(durationScore), volumeScore: Math.round(volumeScore), total: total }
+}
+
+function showSpeakingScore(score) {
+  var stars = ''
+  for (var i = 0; i < 5; i++) stars += i < score.stars ? '⭐' : '☆'
+  document.getElementById('scoreStars').textContent = stars
+  document.getElementById('scoreDetail').innerHTML =
+    '总分：' + score.total + '/100<br>时长匹配：' + score.durationScore + '/50 · 音量活跃：' + score.volumeScore + '/50'
+  speakingState.totalScore += score.stars
+  document.getElementById('speakingScore').textContent = '⭐ ' + speakingState.totalScore
+  document.getElementById('playbackCard').style.display = 'block'
+}
+
+function retrySpeaking() {
+  document.getElementById('playbackCard').style.display = 'none'
+  document.getElementById('waveCanvas').style.display = 'none'
+  document.getElementById('recordTimer').textContent = ''
+}
+
+function nextSpeaking() {
+  speakingState.currentIndex++
+  if (speakingState.currentIndex >= speakingState.sentences.length) {
+    var total = speakingState.totalScore
+    var maxPossible = speakingState.sentences.length * 5
+    var emoji = total >= maxPossible * 0.8 ? '🏆' : total >= maxPossible * 0.5 ? '👍' : '💪'
+    var maxId = chapterTexts.length ? chapterTexts[chapterTexts.length - 1].chapterId : 0
+    var isLast = speakingState.chapterId >= maxId
+    var html =
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<div class="result-title">口语练习完成！</div>' +
+      '<div class="result-score">总星数：' + total + '/' + maxPossible + ' 星</div>' +
+      '<button class="btn btn-primary" id="resultRestart">再练本章</button>'
+    if (!isLast) {
+      html += '<button class="btn btn-secondary" id="resultNextChapter">下一章口语</button>'
+    }
+    html += '<button class="btn btn-outline" id="resultBack">返回章节列表</button>'
+    showModal(html)
+    document.getElementById('resultRestart').onclick = function() { closeModal(); startSpeaking(speakingState.chapterId) }
+    if (!isLast) {
+      document.getElementById('resultNextChapter').onclick = function() { closeModal(); startSpeaking(speakingState.chapterId + 1) }
+    }
+    document.getElementById('resultBack').onclick = function() { closeModal(); showSpeakingChapterSelect() }
+    return
+  }
+  renderSpeakingSentence()
+}
+
+/* ================================================================
+   应用启动
+   ================================================================ */
+// 页面加载完成初始化首页
+document.addEventListener('DOMContentLoaded', function() {
+  initHome()
+})
+// 若 DOMContentLoaded 已触发
+if (document.readyState !== 'loading') {
+  initHome()
+}
+</script>
+</body>
+</html>
